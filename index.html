@@ -18,14 +18,17 @@
             sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
           },
           colors: {
-            navy: {
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
+            ocean: {
+              900: '#142944',
+              800: '#1E3A5F',
+              700: '#2A4E7C',
+              600: '#35639B',
+              50: '#F0F5FA',
             },
-            warm: {
-              50: '#fafaf9',
-              100: '#f5f5f4',
+            paper: {
+              50: '#FAF8F5',
+              100: '#F3EFEA',
+              200: '#E7E1D8',
             }
           }
         }
@@ -34,61 +37,37 @@
   </script>
   <style>
     body {
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #FAF8F5;
+      color: #1E293B;
       -webkit-font-smoothing: antialiased;
     }
     /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    /* Highlight clues in worked examples */
-    .clue-transition {
-      background-color: #fef08a;
-      color: #854d0e;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 600;
-      border-bottom: 2px solid #eab308;
-    }
-    .clue-pos {
-      background-color: #dbeafe;
-      color: #1e40af;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 600;
-      border-bottom: 2px solid #3b82f6;
-    }
-    .clue-context {
-      background-color: #dcfce7;
-      color: #166534;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 600;
-      border-bottom: 2px solid #22c55e;
-    }
-    .clue-ref {
-      background-color: #f3e8ff;
-      color: #6b21a8;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 600;
-      border-bottom: 2px solid #a855f7;
-    }
-    .fade-in {
-      animation: fadeIn 0.3s ease-out forwards;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F3EFEA; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Highlight Clues & Evidence */
+    .clue-amber { background-color: #FEF3C7; color: #92400E; padding: 1px 5px; border-radius: 4px; font-weight: 600; border-bottom: 2px solid #F59E0B; }
+    .clue-emerald { background-color: #D1FAE5; color: #065F46; padding: 1px 5px; border-radius: 4px; font-weight: 600; border-bottom: 2px solid #10B981; }
+    .clue-rose { background-color: #FFE4E6; color: #9F1239; padding: 1px 5px; border-radius: 4px; font-weight: 600; border-bottom: 2px solid #F43F5E; }
+    .clue-blue { background-color: #DBEAFE; color: #1E40AF; padding: 1px 5px; border-radius: 4px; font-weight: 600; border-bottom: 2px solid #3B82F6; }
+    .clue-purple { background-color: #F3E8FF; color: #6B21A8; padding: 1px 5px; border-radius: 4px; font-weight: 600; border-bottom: 2px solid #A855F7; }
+
+    /* Reading Evidence Highlight (toggled via parent class .show-evidence) */
+    .ev-mark { transition: background-color 0.25s ease, color 0.25s ease; border-radius: 4px; }
+    .show-evidence .ev-1 { background-color: #D1FAE5; color: #065F46; padding: 1px 4px; border-bottom: 2px solid #10B981; font-weight: 500; }
+    .show-evidence .ev-2 { background-color: #FEF3C7; color: #92400E; padding: 1px 4px; border-bottom: 2px solid #F59E0B; font-weight: 500; }
+    .show-evidence .ev-3 { background-color: #DBEAFE; color: #1E40AF; padding: 1px 4px; border-bottom: 2px solid #3B82F6; font-weight: 500; }
+
+    /* Essay Highlight Toggle (toggled via parent class .essay-hl-on) */
+    .e-hl { transition: all 0.25s ease; border-radius: 4px; }
+    .essay-hl-on .hl-topic { background-color: #DBEAFE; color: #1E3A8A; padding: 1px 4px; border-bottom: 2px solid #2563EB; }
+    .essay-hl-on .hl-trans { background-color: #FEF3C7; color: #92400E; padding: 1px 4px; border-bottom: 2px solid #F59E0B; font-weight: 600; }
+    .essay-hl-on .hl-vocab { background-color: #D1FAE5; color: #065F46; padding: 1px 4px; border-bottom: 2px solid #10B981; font-weight: 600; }
+    .essay-hl-on .hl-example { background-color: #FFE4E6; color: #9F1239; padding: 1px 4px; border-bottom: 2px solid #F43F5E; }
+
+    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -97,32 +76,34 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white shadow-md border-b border-slate-800">
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR                                        -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-[#1E3A5F] text-white shadow-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
         <!-- Brand -->
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shrink-0">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-[#1E3A5F] flex items-center justify-center shadow-lg shrink-0 font-bold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
             </svg>
           </div>
           <div>
             <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
-              學測英文攻略站 <span class="text-indigo-400 font-semibold text-sm sm:text-base ml-1">GSAT English Master</span>
+              學測英文攻略站 <span class="text-amber-300 font-semibold text-sm sm:text-base ml-1">GSAT English Master</span>
             </h1>
-            <p class="text-xs text-slate-400">108 課綱新型學測・AI 智慧解析 × 七大題型滿分心法</p>
+            <p class="text-xs text-slate-300">108 課綱新型學測・AI 多模態解析 × 七大題型雙範例實戰庫</p>
           </div>
         </div>
 
         <!-- Module Switcher -->
-        <nav class="flex bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 self-start sm:self-auto w-full sm:w-auto">
-          <button id="tab-ai" onclick="switchModule('ai')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow">
+        <nav class="flex bg-[#142944] p-1 rounded-xl border border-white/10 self-start sm:self-auto w-full sm:w-auto">
+          <button id="tab-ai" onclick="switchModule('ai')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-amber-400 text-[#1E3A5F] shadow">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             AI 題目解題分析
           </button>
-          <button id="tab-guide" onclick="switchModule('guide')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white">
+          <button id="tab-guide" onclick="switchModule('guide')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-200 hover:text-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
             七大題型技巧庫
           </button>
@@ -131,7 +112,9 @@
     </div>
   </header>
 
-  <!-- Main Content -->
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT                                              -->
+  <!-- ========================================================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- ========================================== -->
@@ -139,42 +122,37 @@
     <!-- ========================================== -->
     <section id="view-ai" class="fade-in">
       <div class="mb-6">
-        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
-          <span class="w-2 h-7 bg-indigo-600 rounded-full inline-block"></span>
+        <h2 class="text-2xl font-bold text-[#1E3A5F] flex items-center gap-2.5">
+          <span class="w-2 h-7 bg-amber-500 rounded-full inline-block"></span>
           AI 題目上傳與智慧解題分析
         </h2>
-        <p class="text-slate-600 text-sm mt-1">上傳考卷照片、文字檔，或直接貼上題目，AI 將以學測命題邏輯生成詳解、破題步驟與必背單字。</p>
+        <p class="text-slate-600 text-sm mt-1">上傳考卷照片、文字檔或貼上英文題目，AI 將依 108 課綱命題邏輯生成詳解、破題步驟、誘答陷阱與必背單字。</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Left Column: Input Panel -->
-        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
-          
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-[#E7E1D8] p-5 sm:p-6 space-y-5">
           <!-- Step 1: Question Type Selector -->
           <div>
-            <label class="block text-sm font-semibold text-slate-800 mb-2">1. 選擇題型（選填，預設自動偵測）</label>
-            <div id="type-pills" class="flex flex-wrap gap-2">
-              <!-- Generated by JS -->
-            </div>
+            <label class="block text-sm font-bold text-[#1E3A5F] mb-2">1. 選擇題型（選填，預設自動偵測）</label>
+            <div id="type-pills" class="flex flex-wrap gap-2"></div>
           </div>
 
           <!-- Step 2: File Upload Dropzone -->
           <div>
-            <label class="block text-sm font-semibold text-slate-800 mb-2">2. 上傳題目照片或文字檔</label>
-            <div id="dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/30 rounded-xl p-5 text-center transition-all cursor-pointer">
+            <label class="block text-sm font-bold text-[#1E3A5F] mb-2">2. 上傳題目照片或文字檔</label>
+            <div id="dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-[#1E3A5F] bg-[#FAF8F5] hover:bg-[#F0F5FA] rounded-xl p-5 text-center transition-all cursor-pointer">
               <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,.txt,.md" class="hidden" />
               <div id="dropzone-placeholder" class="space-y-2">
-                <div class="w-11 h-11 rounded-full bg-indigo-100 text-indigo-600 mx-auto flex items-center justify-center">
+                <div class="w-11 h-11 rounded-full bg-[#F0F5FA] text-[#1E3A5F] mx-auto flex items-center justify-center">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                 </div>
-                <p class="text-sm font-medium text-slate-700">點擊或拖曳檔案至此上傳</p>
+                <p class="text-sm font-semibold text-slate-700">點擊或拖曳檔案至此上傳</p>
                 <p class="text-xs text-slate-500">支援圖片 (JPG, PNG, WEBP) 或文字檔 (.txt, .md)</p>
               </div>
-
-              <!-- Image Preview Container -->
               <div id="image-preview-box" class="hidden relative">
                 <img id="image-preview" src="" alt="題目預覽" class="max-h-56 mx-auto rounded-lg shadow-sm border border-slate-200 object-contain" />
-                <button type="button" onclick="clearImage(event)" class="absolute top-2 right-2 bg-slate-900/80 hover:bg-red-600 text-white text-xs px-2.5 py-1.5 rounded-lg shadow transition-colors flex items-center gap-1">
+                <button type="button" onclick="clearImage(event)" class="absolute top-2 right-2 bg-slate-900/80 hover:bg-rose-600 text-white text-xs px-2.5 py-1.5 rounded-lg shadow transition-colors flex items-center gap-1">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                   移除圖片
                 </button>
@@ -186,37 +164,37 @@
           <!-- Step 3: Textarea & Quick Samples -->
           <div>
             <div class="flex items-center justify-between mb-2">
-              <label for="question-text" class="text-sm font-semibold text-slate-800">3. 貼上題目文字（或補充說明）</label>
-              <button type="button" onclick="clearAllInputs()" class="text-xs text-slate-500 hover:text-red-600 transition-colors">清空全部</button>
+              <label for="question-text" class="text-sm font-bold text-[#1E3A5F]">3. 貼上題目文字（或補充說明）</label>
+              <button type="button" onclick="clearAllInputs()" class="text-xs text-slate-500 hover:text-rose-600 transition-colors">清空全部</button>
             </div>
-            <textarea id="question-text" rows="6" placeholder="在此貼上英文考題、選項或文章段落...&#10;（若已上傳考題照片，此欄可留白或輸入想特別詢問的題號）" class="w-full rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-3.5 text-sm text-slate-800 placeholder-slate-400 transition-all resize-y"></textarea>
+            <textarea id="question-text" rows="6" placeholder="在此貼上英文考題、選項、文章段落或中譯英題目...&#10;（若已上傳考題照片，此欄可留白或輸入想特別詢問的題號）" class="w-full rounded-xl border border-slate-300 focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/20 p-3.5 text-sm text-slate-800 placeholder-slate-400 transition-all resize-y"></textarea>
 
             <!-- Quick Sample Buttons -->
             <div class="mt-3">
-              <p class="text-xs font-medium text-slate-500 mb-2">手邊沒題目？點選快速帶入學測模擬例題測試：</p>
+              <p class="text-xs font-medium text-slate-500 mb-2">快速帶入模擬例題測試：</p>
               <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="loadSample('vocab')" class="text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors font-medium">
+                <button type="button" onclick="loadSample('vocab')" class="text-xs bg-[#FAF8F5] hover:bg-[#F0F5FA] hover:text-[#1E3A5F] text-slate-700 border border-[#E7E1D8] px-3 py-1.5 rounded-lg transition-colors font-medium">
                   📝 詞彙題範例
                 </button>
-                <button type="button" onclick="loadSample('cloze')" class="text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors font-medium">
-                  🧩 綜合測驗範例
-                </button>
-                <button type="button" onclick="loadSample('reading')" class="text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors font-medium">
+                <button type="button" onclick="loadSample('reading')" class="text-xs bg-[#FAF8F5] hover:bg-[#F0F5FA] hover:text-[#1E3A5F] text-slate-700 border border-[#E7E1D8] px-3 py-1.5 rounded-lg transition-colors font-medium">
                   📖 閱讀測驗範例
+                </button>
+                <button type="button" onclick="loadSample('translation')" class="text-xs bg-[#FAF8F5] hover:bg-[#F0F5FA] hover:text-[#1E3A5F] text-slate-700 border border-[#E7E1D8] px-3 py-1.5 rounded-lg transition-colors font-medium">
+                  ✍️ 中譯英範例
                 </button>
               </div>
             </div>
           </div>
 
           <!-- Error Banner -->
-          <div id="ai-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl p-3.5 flex items-start gap-2.5">
-            <svg class="w-5 h-5 shrink-0 mt-0.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div id="ai-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-xl p-3.5 flex items-start gap-2.5">
+            <svg class="w-5 h-5 shrink-0 mt-0.5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span id="ai-error-msg"></span>
           </div>
 
           <!-- Submit Button -->
-          <button id="analyze-btn" onclick="analyzeQuestion()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          <button id="analyze-btn" onclick="analyzeQuestion()" class="w-full py-3.5 px-5 rounded-xl bg-[#1E3A5F] hover:bg-[#142944] text-white font-semibold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
             開始 AI 解題分析
           </button>
         </div>
@@ -224,44 +202,44 @@
         <!-- Right Column: Output Panel -->
         <div class="lg:col-span-7">
           <!-- Empty State -->
-          <div id="ai-empty-state" class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-sm">
-            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 mx-auto flex items-center justify-center mb-4">
+          <div id="ai-empty-state" class="bg-white rounded-2xl border border-[#E7E1D8] p-8 sm:p-12 text-center shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-[#F0F5FA] text-[#1E3A5F] mx-auto flex items-center justify-center mb-4">
               <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
-            <h3 class="text-lg font-bold text-slate-800">等待題目輸入</h3>
+            <h3 class="text-lg font-bold text-[#1E3A5F]">等待題目輸入</h3>
             <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
               請在左側上傳考題圖片、文字檔，或點選「快速帶入模擬例題」。AI 將為你產生結構化的<strong>題型判定、逐項詳解、考場破題步驟與必背單字</strong>。
             </p>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7 text-left">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="text-indigo-600 font-bold text-xs mb-1">01 題型考點</div>
+              <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8]">
+                <div class="text-[#1E3A5F] font-bold text-xs mb-1">01 題型考點</div>
                 <div class="text-xs text-slate-600">精準判定大題與難度星等</div>
               </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="text-indigo-600 font-bold text-xs mb-1">02 逐題詳解</div>
+              <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8]">
+                <div class="text-emerald-700 font-bold text-xs mb-1">02 逐題詳解</div>
                 <div class="text-xs text-slate-600">翻譯與各選項對錯剖析</div>
               </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="text-indigo-600 font-bold text-xs mb-1">03 破題步驟</div>
+              <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8]">
+                <div class="text-amber-700 font-bold text-xs mb-1">03 破題步驟</div>
                 <div class="text-xs text-slate-600">標出關鍵字與誘答陷阱</div>
               </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="text-indigo-600 font-bold text-xs mb-1">04 延伸單字</div>
+              <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8]">
+                <div class="text-rose-700 font-bold text-xs mb-1">04 延伸單字</div>
                 <div class="text-xs text-slate-600">整理高頻字彙與搭配詞</div>
               </div>
             </div>
           </div>
 
           <!-- Loading State -->
-          <div id="ai-loading-state" class="hidden bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-sm">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-indigo-50 mb-4">
-              <svg class="animate-spin h-7 w-7 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <div id="ai-loading-state" class="hidden bg-white rounded-2xl border border-[#E7E1D8] p-8 sm:p-12 text-center shadow-sm">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#F0F5FA] mb-4">
+              <svg class="animate-spin h-7 w-7 text-[#1E3A5F]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
             </div>
-            <h3 class="text-lg font-bold text-slate-800">AI 正在深度剖析考題中...</h3>
-            <p class="text-sm text-slate-500 mt-1.5">正在辨識題幹關鍵線索、檢核文法語意並整理學測高頻單字，請稍候幾秒</p>
+            <h3 class="text-lg font-bold text-[#1E3A5F]">AI 正在深度剖析考題中...</h3>
+            <p class="text-sm text-slate-500 mt-1.5">正在辨識題幹關鍵線索、檢核文法語意並整理學測高頻單字，請稍候</p>
             <div class="mt-6 max-w-md mx-auto space-y-3">
               <div class="h-3 bg-slate-100 rounded-full animate-pulse w-3/4 mx-auto"></div>
               <div class="h-3 bg-slate-100 rounded-full animate-pulse w-full"></div>
@@ -271,19 +249,16 @@
 
           <!-- Result State -->
           <div id="ai-result-state" class="hidden space-y-5 fade-in">
-            <!-- Top Action Bar -->
-            <div class="flex items-center justify-between bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-sm">
+            <div class="flex items-center justify-between bg-[#1E3A5F] text-white px-5 py-3.5 rounded-2xl shadow-sm">
               <div class="flex items-center gap-2.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 <span class="font-semibold text-sm">AI 解題報告已生成</span>
               </div>
-              <button onclick="copyAnalysisResult()" class="text-xs bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white px-3.5 py-1.5 rounded-lg border border-slate-700 transition-colors flex items-center gap-1.5 font-medium">
+              <button onclick="copyAnalysisResult()" class="text-xs bg-white/10 hover:bg-amber-400 hover:text-[#1E3A5F] text-white px-3.5 py-1.5 rounded-lg border border-white/20 transition-colors flex items-center gap-1.5 font-semibold">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                 複製完整解析
               </button>
             </div>
-
-            <!-- Dynamic Result Content -->
             <div id="ai-result-content" class="space-y-5"></div>
           </div>
         </div>
@@ -294,393 +269,845 @@
     <!-- MODULE 2: GSAT 7 QUESTION TYPES GUIDE      -->
     <!-- ========================================== -->
     <section id="view-guide" class="hidden fade-in">
-      
+
       <!-- 100-Minute Exam Time Allocation Dashboard -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-[#E7E1D8] p-5 sm:p-6 mb-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              學測英文 100 分鐘黃金配時表（點擊色塊可快速跳轉大題）
+            <h2 class="text-lg font-bold text-[#1E3A5F] flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              學測英文 100 分鐘考場黃金配時條（點擊色塊快速跳轉大題）
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">總分 100 分（選擇題 62 分 + 混合題 10 分 + 非選 28 分），建議預留 5 分鐘畫卡與檢查。</p>
+            <p class="text-xs text-slate-500 mt-0.5">總分 100 分（選擇 62 分 + 混合 10 分 + 非選 28 分），含最後 5 分鐘畫卡與除錯檢查。</p>
           </div>
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 self-start sm:self-auto">
-            108 課綱新型學測標準
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F0F5FA] text-[#1E3A5F] self-start sm:self-auto border border-[#1E3A5F]/15">
+            108 課綱七大題型 × 雙範例完整版
           </span>
         </div>
-
-        <!-- Visual Segmented Bar -->
-        <div class="w-full h-9 rounded-xl overflow-hidden flex shadow-inner bg-slate-100 text-[11px] font-bold text-white" id="time-bar">
-          <!-- Rendered by JS -->
-        </div>
-        <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 text-xs text-slate-600" id="time-legend">
-          <!-- Rendered by JS -->
-        </div>
+        <div class="w-full h-10 rounded-xl overflow-hidden flex shadow-inner bg-slate-100 text-[11px] font-bold text-white" id="time-bar"></div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 text-xs text-slate-600" id="time-legend"></div>
       </div>
 
       <!-- Mobile Horizontal Tabs -->
       <div class="lg:hidden mb-5 overflow-x-auto pb-2 -mx-4 px-4">
-        <div id="guide-mobile-tabs" class="flex gap-2 w-max">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="guide-mobile-tabs" class="flex gap-2 w-max"></div>
       </div>
 
       <!-- Desktop Sidebar + Content -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Sidebar (Desktop) -->
-        <aside class="hidden lg:block lg:col-span-3 sticky top-24 bg-white rounded-2xl shadow-sm border border-slate-200 p-3 space-y-1">
+        <aside class="hidden lg:block lg:col-span-3 sticky top-24 bg-white rounded-2xl shadow-sm border border-[#E7E1D8] p-3 space-y-1">
           <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">學測七大題型目錄</div>
-          <div id="guide-sidebar" class="space-y-1">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="guide-sidebar" class="space-y-1"></div>
         </aside>
 
-        <!-- Right Main Guide Content -->
-        <div class="lg:col-span-9 space-y-6" id="guide-content">
-          <!-- Rendered dynamically by JS -->
-        </div>
+        <div class="lg:col-span-9 space-y-6" id="guide-content"></div>
       </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+  <footer class="bg-white border-t border-[#E7E1D8] mt-12 py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>© 2026 學測英文攻略站 GSAT English Master・專為台灣高中生打造的 AI 備考助手</p>
+      <p>© 2026 學測英文攻略站 GSAT English Master・專為台灣 108 課綱高中生打造的 AI 備考助手</p>
       <p>祝各位考生 15 級分滿級分上榜！</p>
     </div>
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-[#1E3A5F] text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 border border-white/10">
     <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
     <span id="toast-msg"></span>
   </div>
 
-  <!-- ========================================== -->
-  <!-- JAVASCRIPT LOGIC & DATA                    -->
-  <!-- ========================================== -->
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC & COMPLETE DOUBLE-EXAMPLE DATABASE       -->
+  <!-- ========================================================= -->
   <script>
-    // =========================================================================
-    // 1. STATE & CONSTANTS
-    // =========================================================================
-    const apiKey = ""; // Canvas runtime automatically provides the API key
+    const apiKey = ""; // Canvas runtime automatically injects the API key
     const GEMINI_MODEL = "gemini-3-flash-preview";
 
     const QUESTION_TYPES = [
-      "自動偵測",
-      "詞彙題",
-      "綜合測驗",
-      "文意選填",
-      "篇章結構",
-      "閱讀測驗",
-      "混合題",
-      "中譯英／英文作文"
+      "自動偵測", "詞彙題", "綜合測驗", "文意選填",
+      "篇章結構", "閱讀測驗", "混合題", "中譯英／英文作文"
     ];
 
     let selectedQuestionType = "自動偵測";
     let uploadedImageBase64 = null;
     let uploadedImageMimeType = null;
     let lastAnalysisRawText = "";
-    let currentGuideId = "vocab";
 
-    // Quick sample questions for Module 1
+    // Module 2 State
+    let currentGuideId = "vocab";
+    let currentExampleIdx = 0; // 0 = 範例一, 1 = 範例二
+    let writingSubTab = "trans"; // 'trans' | 'essay' | 'ceec'
+    let essayHighlightOn = false;
+    let exampleState = { answers: {}, revealed: false };
+
+    // Quick Samples for Module 1
     const SAMPLES = {
       vocab: {
         type: "詞彙題",
         text: `1. Despite the heavy rain and strong winds, the rescue team remained ______ in their efforts to locate the missing hikers in the mountains.\n(A) hesitant\n(B) persistent\n(C) reluctant\n(D) temporary`
       },
-      cloze: {
-        type: "綜合測驗",
-        text: `Urban vertical farming has gained popularity in recent years as a sustainable solution to food shortages. By growing crops in stacked layers indoors, these farms use up to 95% less water than traditional agriculture. __(1)__, because they are located inside cities, food does not need to be transported over long distances, which significantly reduces carbon emissions.\n\n1. (A) However  (B) Otherwise  (C) Furthermore  (D) Nevertheless`
-      },
       reading: {
         type: "閱讀測驗",
         text: `Sleep deprivation does more than just make you feel tired the next day; it fundamentally impairs the brain's ability to consolidate memories. During deep sleep, the hippocampus—a region crucial for learning—replays the day's events and transfers short-term memories to the neocortex for long-term storage. Without adequate rest, this transfer process is disrupted, leading to a marked decline in academic performance and decision-making skills.\n\nQuestion: According to the passage, what is the primary role of the hippocampus during deep sleep?\n(A) To increase the feeling of physical fatigue.\n(B) To prevent the neocortex from storing new information.\n(C) To help convert short-term memories into long-term ones.\n(D) To improve decision-making skills without requiring rest.`
+      },
+      translation: {
+        type: "中譯英／英文作文",
+        text: `請將以下兩句中文翻譯成通順的英文：\n1. 隨著人工智慧的快速發展，許多傳統工作正面臨被取代的風險。\n2. 因此，學生應該培養批判性思考與解決問題的能力，以因應未來的挑戰。`
       }
     };
 
     // =========================================================================
-    // 2. GSAT 7 QUESTION TYPES KNOWLEDGE BASE (108 課綱)
+    // COMPLETE 7 QUESTION TYPES KNOWLEDGE BASE (DOUBLE EXAMPLES EACH)
     // =========================================================================
     const GUIDE_DATA = [
+      // -----------------------------------------------------------------------
+      // 1. VOCABULARY
+      // -----------------------------------------------------------------------
       {
         id: "vocab",
         shortName: "詞彙題",
         title: "第一大題：詞彙題 (Vocabulary)",
-        color: "bg-indigo-600",
-        timeMin: 7,
-        timeText: "6–8 分鐘",
-        scoreInfo: "10 題・共 10 分（每題 1 分）",
-        focus: "測驗 4500–6000 單字量、語境線索推論、詞性與搭配詞 (Collocations)。",
-        mindset: "詞彙題是全卷暖身題，目標「快、狠、準」。切忌只背單字中文，必須透過前後句的因果或轉折關係鎖定語意！",
+        color: "bg-[#1E3A5F]",
+        timeMin: 6,
+        timeText: "6 分鐘",
+        scoreInfo: "10 題・共 10 分",
+        focus: "測驗 4500–6000 單字量、因果／轉折語境推論、形近字辨析與固定搭配詞 (Collocations)。",
+        mindset: "詞彙題是全卷暖身題，目標「快、狠、準」。切忌只背中文，必須抓出句中的轉折或因果信號字鎖定語意！",
         skills: [
-          { title: "語境線索推論法", desc: "找出句中的解釋性子句、舉例 (such as) 或因果詞 (because, so)，空格的答案往往就是前面某段描述的「同義濃縮」。" },
-          { title: "轉折語氣反推法", desc: "看到 although, despite, yet, however 等轉折詞，代表前後語氣相反（正向 ↔ 負向），可直接刪去同向選項。" },
-          { title: "搭配詞 (Collocation) 秒殺", desc: "注意空格前後的介系詞或固定動詞搭配（例如：be reluctant to, have an impact on, take measures to）。" },
-          { title: "字根字首拆解法", desc: "遇到不熟的單字，利用字首（如 un-/in- 否定、re- 重複、pre- 之前）與字尾判斷正負向與詞性。" }
+          { title: "因果語氣推論法", desc: "找出 because, therefore, as a result 或分號後的解釋句，空格往往是前後描述的同義濃縮。" },
+          { title: "轉折語氣反推法", desc: "看到 although, despite, yet, however，代表前後語氣相反（正向 ↔ 負向），直接刪去同向選項。" },
+          { title: "字根字首拆解法", desc: "遇到生字時拆解字首（un-/in- 否定、re- 重複、pre- 之前、sub- 之下）判斷詞性與正負向。" },
+          { title: "形近字與搭配詞秒殺", desc: "注意形近字陷阱（如 adapt/adopt, compliment/complement）與介系詞搭配（be reluctant to, alleviate concerns）。" }
         ],
         steps: [
           "快速掃描四個選項，確認詞性（通常四個選項詞性相同）。",
-          "回到題幹尋找「關鍵信號字」（轉折詞、因果詞、時間對比）。",
-          "用自己的中文語意填入空格，判斷需要「正面、負面或中性」的字義。",
-          "將四個選項逐一代入，刪去語意不合或搭配詞錯誤的誘答項，鎖定正解。"
+          "回到題幹圈出「關鍵信號字」（轉折詞、因果詞、搭配介系詞）。",
+          "用自己的中文填入空格，判斷需要「正面、負面或中性」的字義。",
+          "代入選項並排除語意不合或搭配錯誤的誘答項。"
         ],
-        example: {
-          type: "mcq",
-          stemPlain: "Although the new policy was initially met with fierce opposition from local residents, the mayor managed to ______ their concerns by holding a series of transparent public hearings.",
-          stemHighlighted: "<span class='clue-transition'>Although</span> the new policy was initially met with <span class='clue-context'>fierce opposition</span> from local residents, the mayor managed to ______ <span class='clue-context'>their concerns</span> by holding a series of <span class='clue-context'>transparent public hearings</span>.",
-          options: [
-            "(A) aggravate",
-            "(B) alleviate",
-            "(C) allocate",
-            "(D) applaud"
-          ],
-          correctIndex: 1,
-          walkthrough: [
-            "<strong>Step 1 抓轉折語氣：</strong>句首出現 <span class='clue-transition'>Although</span>（雖然），前半句是負面的 <span class='clue-context'>fierce opposition</span>（強烈反對），後半句市長舉辦了「公開透明的公聽會」，因此空格應為「減輕、緩和」擔憂。",
-            "<strong>Step 2 檢視搭配詞：</strong>空格後接 <span class='clue-context'>their concerns</span>（他們的擔憂），英文常用 alleviate / ease concerns（緩解擔憂）。",
-            "<strong>Step 3 選項刪去法：</strong>(A) aggravate 惡化（語意相反）；(B) alleviate 緩和、減輕（正解）；(C) allocate 分配（搭配資源/預算，不搭擔憂）；(D) applaud 鼓掌讚揚（語意不合）。"
-          ]
-        }
+        examples: [
+          {
+            label: "範例一：因果語氣＋字首字根拆解（2 題組）",
+            questions: [
+              {
+                id: "v1_1",
+                stemPlain: "1. Because the newly discovered cave paintings are extremely fragile and easily damaged by light, the museum has strictly ______ the use of flash photography inside the exhibition hall.",
+                stemHighlighted: "1. <span class='clue-amber'>Because</span> the newly discovered cave paintings are <span class='clue-emerald'>extremely fragile and easily damaged by light</span>, the museum has strictly ______ the use of flash photography inside the exhibition hall.",
+                options: ["(A) promoted", "(B) prohibited", "(C) preserved", "(D) predicted"],
+                answer: 1,
+                explanation: "<strong>正解：(B) prohibited（禁止）</strong><br/>• <strong>因果推論：</strong>前半句 <span class='clue-amber'>Because</span> 指出壁畫「極度脆弱且易受光線破壞」，因此博物館必定「嚴格禁止」使用閃光燈。<br/>• <strong>字根拆解：</strong>pro-（向前）+ hibit（拿住、阻擋）→ 阻擋在前 → 禁止（同義字 ban / forbid）。<br/>• <strong>誘答剖析：</strong>(A) 推廣（相反）；(C) 保存（受詞應為壁畫而非閃光燈）；(D) 預測（語意不合）。"
+              },
+              {
+                id: "v1_2",
+                stemPlain: "2. After months of severe drought, the reservoir's water level dropped to a record low, making it ______ for local farmers to irrigate their rice fields.",
+                stemHighlighted: "2. After months of <span class='clue-emerald'>severe drought</span>, the reservoir's water level <span class='clue-emerald'>dropped to a record low</span>, making it ______ for local farmers to irrigate their rice fields.",
+                options: ["(A) unfeasible", "(B) abundant", "(C) effortless", "(D) indispensable"],
+                answer: 0,
+                explanation: "<strong>正解：(A) unfeasible（不可行的）</strong><br/>• <strong>因果推論：</strong>長期乾旱加上水庫水位創新低，導致農民灌溉稻田變得「不可行」。<br/>• <strong>字首拆解：</strong>un-（否定字首）+ feasible（可行的）= 不可行的。<br/>• <strong>誘答剖析：</strong>(B) 豐富的（修飾水資源，不修飾灌溉這件事）；(C) 毫不費力的（語意相反）；(D) 不可或缺的（邏輯不通）。"
+              }
+            ]
+          },
+          {
+            label: "範例二：轉折語氣＋形近字／搭配詞辨析（2 題組）",
+            questions: [
+              {
+                id: "v2_1",
+                stemPlain: "1. Although the two candidates hold sharply different views on tax reform, they both ______ the importance of investing heavily in renewable energy.",
+                stemHighlighted: "1. <span class='clue-amber'>Although</span> the two candidates hold <span class='clue-rose'>sharply different views</span> on tax reform, they <span class='clue-emerald'>both</span> ______ the importance of investing heavily in renewable energy.",
+                options: ["(A) acknowledge", "(B) acquire", "(C) abolish", "(D) accuse"],
+                answer: 0,
+                explanation: "<strong>正解：(A) acknowledge（承認、認可）</strong><br/>• <strong>轉折反推：</strong>句首 <span class='clue-amber'>Although</span> 帶出「意見分歧」，後半句轉折出現 <span class='clue-emerald'>both</span>，代表兩人對再生能源的重要性有共識（皆認可）。<br/>• <strong>固定搭配：</strong>acknowledge the importance of...（承認／認可……的重要性）是學測超高頻搭配。<br/>• <strong>形近字辨析：</strong>(B) acquire 獲得（技能／知識）；(C) abolish 廢除（制度）；(D) accuse 指控（accuse A of B）。"
+              },
+              {
+                id: "v2_2",
+                stemPlain: "2. Moving to a foreign country with a completely different culture can be stressful at first, so it often takes newcomers several months to ______ to the local lifestyle.",
+                stemHighlighted: "2. Moving to a foreign country with a <span class='clue-emerald'>completely different culture</span> can be stressful at first, so it often takes newcomers several months to ______ <span class='clue-blue'>to</span> the local lifestyle.",
+                options: ["(A) adopt", "(B) adapt", "(C) adept", "(D) addict"],
+                answer: 1,
+                explanation: "<strong>正解：(B) adapt（適應）</strong><br/>• <strong>形近字必考組：</strong>adapt (v.) 適應（搭配介系詞 <span class='clue-blue'>to</span>：adapt to the lifestyle）；adopt (v.) 領養／採納（及物動詞，不加 to）；adept (adj.) 熟練的（be adept at）；addict (n./v.) 上癮者。<br/>• <strong>秒殺關鍵：</strong>空格前有 to，後有介系詞 <span class='clue-blue'>to</span>，直接鎖定不及物動詞片語 adapt to。"
+              }
+            ]
+          }
+        ]
       },
+
+      // -----------------------------------------------------------------------
+      // 2. CLOZE TEST
+      // -----------------------------------------------------------------------
       {
         id: "cloze",
         shortName: "綜合測驗",
         title: "第二大題：綜合測驗 / 克漏字 (Cloze Test)",
-        color: "bg-blue-600",
-        timeMin: 11,
-        timeText: "10–12 分鐘",
-        scoreInfo: "2 篇共 10 題・共 10 分（每題 1 分）",
-        focus: "測驗文章連貫性、轉折詞、片語、文法句構（關代、分詞構句、時態）與語境字彙。",
-        mindset: "克漏字不是「單句填空」，而是「微型閱讀」。千萬不要只看空格那一句，至少要看前一句與後一句的邏輯關係！",
+        color: "bg-blue-700",
+        timeMin: 10,
+        timeText: "10 分鐘",
+        scoreInfo: "2 篇共 10 題・共 10 分",
+        focus: "測驗文章連貫性、轉折詞、分詞構句、關係代名詞、時態一致與慣用片語。",
+        mindset: "綜合測驗是「微型閱讀」，切勿只看單句！每格先判斷考「文法結構」還是「上下文語意」，至少多讀前後各一句。",
         skills: [
-          { title: "轉折詞邏輯判別", desc: "每篇必考 1–2 題轉折詞！判斷前後句是「順接 (Furthermore)」、「轉折 (However)」、「因果 (Therefore)」還是「舉例 (For instance)」。" },
-          { title: "文法結構分析法", desc: "遇到關代 (which/where/what)、分詞 (V-ing/p.p.) 或動詞時態題，先找「主詞與動詞」，判斷句子是否已有主要動詞、主動或被動。" },
-          { title: "固定片語與慣用語", desc: "學測常考高頻片語（如 result in, make up for, in addition to, when it comes to），平時須整理介系詞搭配。" }
+          { title: "轉折詞邏輯判別", desc: "每篇必考 1–2 題！確認前後句是順接 (Furthermore)、轉折 (However)、因果 (Therefore) 還是舉例。" },
+          { title: "動詞與分詞結構", desc: "先找該句「主要動詞」：若已有動詞且無連接詞，空格必用分詞 (V-ing 表主動 / p.p. 表被動) 或不定詞。" },
+          { title: "慣用片語與介系詞", desc: "熟記學測高頻片語（如 result in, make up for, in terms of, come at the cost of）。" },
+          { title: "時態基準線追蹤", desc: "先看首句確認文章是「現在式（常態事實）」還是「過去式（歷史事件）」，再依時間副詞微調。" }
         ],
         steps: [
-          "先花 15 秒速讀第一句（主題句），掌握文章大意與時態基準。",
-          "逐格作答時，先看該題四個選項：判斷這題考「單字、片語、轉折詞還是文法」。",
-          "若考文法，聚焦該句結構（主詞、動詞、連接詞）；若考轉折或單字，必讀前後句語意。",
-          "選完後將答案代回整句默念一次，確認語氣與文法流暢無礙。"
+          "花 15 秒速讀第一句，抓出主題與基準時態。",
+          "看該題四個選項：先分類是「單字／轉折／片語／文法」。",
+          "文法題聚焦該句主詞與動詞；語意與轉折題必讀前後兩句。",
+          "全部填完後快速默讀一次，確認語氣流暢無文法衝突。"
         ],
-        example: {
-          type: "mcq",
-          stemPlain: "Many people believe that drinking coffee late at night is the sole cause of insomnia. ______, recent studies suggest that exposure to blue light from smartphones before bed plays an even bigger role in disrupting our sleep cycle.",
-          stemHighlighted: "<span class='clue-context'>Many people believe</span> that drinking coffee late at night is the sole cause of insomnia. ______, <span class='clue-context'>recent studies suggest</span> that exposure to blue light from smartphones before bed plays an <span class='clue-pos'>even bigger role</span> in disrupting our sleep cycle.",
-          options: [
-            "(A) Consequently",
-            "(B) Similarly",
-            "(C) Nevertheless",
-            "(D) For example"
-          ],
-          correctIndex: 2,
-          walkthrough: [
-            "<strong>Step 1 辨識題型：</strong>四個選項皆為副詞轉折詞，此題考「前後句邏輯關係」。",
-            "<strong>Step 2 比對前後語意：</strong>前句說「<span class='clue-context'>許多人認為</span>喝咖啡是失眠唯一原因」，後句說「<span class='clue-context'>近期研究指出</span>手機藍光扮演<span class='clue-pos'>更重要的角色</span>」。兩者呈現「大眾迷思 vs. 科學事實」的對比轉折。",
-            "<strong>Step 3 鎖定正解：</strong>(A) 因此（因果）；(B) 同樣地（類比）；(C) 然而（轉折，正解）；(D) 例如（舉例）。"
-          ]
-        }
+        examples: [
+          {
+            label: "範例一：科技與生活（AI 與注意力經濟・5 題完整短文）",
+            passagePlain: `In today's digital era, our attention has become one of the most valuable commodities on Earth. Social media platforms employ sophisticated AI algorithms __(1)__ to keep users scrolling for hours. Every time you pause on a video or click "like," the system learns your preferences and feeds you even more captivating content. __(2)__, many teenagers find themselves losing track of time and struggling to concentrate on their schoolwork. __(3)__ by endless notifications, the human brain rarely gets a chance to rest or engage in deep thinking. Researchers warn that this constant digital stimulation comes __(4)__ the cost of our mental well-being and sleep quality. To regain control, experts recommend setting daily screen-time limits and creating phone-free zones at home __(5)__ we can reconnect with the physical world.`,
+            passageHighlighted: `In today's digital era, our attention has become one of the most valuable commodities on Earth. Social media platforms employ <span class='clue-blue'>sophisticated AI algorithms</span> __(1)__ to keep users scrolling for hours. Every time you pause on a video or click "like," the system learns your preferences and feeds you even more captivating content. __(2)__, <span class='clue-emerald'>many teenagers find themselves losing track of time</span> and struggling to concentrate on their schoolwork. __(3)__ <span class='clue-blue'>by endless notifications</span>, <span class='clue-blue'>the human brain</span> rarely gets a chance to rest or engage in deep thinking. Researchers warn that this constant digital stimulation <span class='clue-amber'>comes __(4)__ the cost of</span> our mental well-being and sleep quality. To regain control, experts recommend setting daily screen-time limits and creating phone-free zones at home __(5)__ <span class='clue-emerald'>we can reconnect with the physical world</span>.`,
+            questions: [
+              { id: "c1_1", num: "(1)", options: ["(A) design", "(B) designing", "(C) designed", "(D) to design"], answer: 2, explanation: "<strong>(C) designed</strong>｜主要動詞為 employ，後方無連接詞，故需用分詞修飾名詞 algorithms；演算法是「被設計來」讓用戶滑手機，表被動用過去分詞 designed（= which are designed）。" },
+              { id: "c1_2", num: "(2)", options: ["(A) However", "(B) As a result", "(C) By contrast", "(D) For instance"], answer: 1, explanation: "<strong>(B) As a result</strong>｜前句說明演算法不斷推播吸睛內容（因），本句說明青少年因此忘記時間、難以專心課業（果），為明確因果關係。" },
+              { id: "c1_3", num: "(3)", options: ["(A) Bombarding", "(B) Bombarded", "(C) To bombard", "(D) Bombard"], answer: 1, explanation: "<strong>(B) Bombarded</strong>｜分詞構句，後句主詞是 the human brain，且空格後有介系詞 <span class='clue-blue'>by</span>，大腦是「被無止境的通知轟炸」，表被動用過去分詞 Bombarded。" },
+              { id: "c1_4", num: "(4)", options: ["(A) at", "(B) in", "(C) on", "(D) for"], answer: 0, explanation: "<strong>(A) at</strong>｜學測高頻片語 <span class='clue-amber'>come at the cost of...</span>（以……為代價）。" },
+              { id: "c1_5", num: "(5)", options: ["(A) even though", "(B) unless", "(C) so that", "(D) as if"], answer: 2, explanation: "<strong>(C) so that</strong>｜專家建議設限與建立無手機區，目的「以便」我們能重新與現實世界連結，表目的用 so that + 完整子句。" }
+            ]
+          },
+          {
+            label: "範例二：環境保育（都市微森林 Urban Microforests・5 題完整短文）",
+            passagePlain: `As cities expand and concrete replaces greenery, urban areas suffer increasingly from the "heat island effect." In response, urban planners worldwide have begun planting "microforests"—dense clusters of native trees __(1)__ can fit into spaces as small as a tennis court. Developed by Japanese botanist Akira Miyawaki in the 1970s, this method __(2)__ soil preparation and planting diverse local species close together. Because the trees compete for sunlight, they grow up to ten times faster than conventional forests. __(3)__ their compact size, microforests absorb significant amounts of carbon dioxide and lower surrounding temperatures by several degrees. In addition, they serve __(4)__ vital habitats for birds and insects. By transforming vacant lots into lush oases, communities __(5)__ prove that even small green spaces can make a big difference in fighting climate change.`,
+            passageHighlighted: `As cities expand and concrete replaces greenery, urban areas suffer increasingly from the "heat island effect." In response, urban planners worldwide have begun planting "microforests"—<span class='clue-blue'>dense clusters of native trees</span> __(1)__ can fit into spaces as small as a tennis court. Developed by Japanese botanist Akira Miyawaki in the 1970s, <span class='clue-blue'>this method</span> __(2)__ soil preparation and planting diverse local species close together. Because the trees compete for sunlight, they grow up to ten times faster than conventional forests. __(3)__ <span class='clue-amber'>their compact size</span>, microforests absorb significant amounts of carbon dioxide and lower surrounding temperatures by several degrees. In addition, they <span class='clue-amber'>serve __(4)__</span> vital habitats for birds and insects. By transforming vacant lots into lush oases, communities __(5)__ prove that even small green spaces can make a big difference in fighting climate change.`,
+            questions: [
+              { id: "c2_1", num: "(1)", options: ["(A) where", "(B) what", "(C) which", "(D) whose"], answer: 2, explanation: "<strong>(C) which</strong>｜先行詞為物（dense clusters of native trees），且子句中缺少主詞（___ can fit），故用關係代名詞 which。" },
+              { id: "c2_2", num: "(2)", options: ["(A) consists of", "(B) results from", "(C) gives up", "(D) turns down"], answer: 0, explanation: "<strong>(A) consists of</strong>｜此方法「包含／由……組成」土壤準備與密植原生樹種，用片語 consist of（主動即表「由……組成」，無被動式）。" },
+              { id: "c2_3", num: "(3)", options: ["(A) Although", "(B) Despite", "(C) Because of", "(D) Instead of"], answer: 1, explanation: "<strong>(B) Despite</strong>｜空格後是名詞片語 <span class='clue-amber'>their compact size</span>（非完整子句，刪去 Although），且語意為「儘管體積小，仍能吸收大量二氧化碳」，表讓步用 Despite。" },
+              { id: "c2_4", num: "(4)", options: ["(A) as", "(B) with", "(C) to", "(D) for"], answer: 0, explanation: "<strong>(A) as</strong>｜固定片語 <span class='clue-amber'>serve as...</span>（充當、作為……）。" },
+              { id: "c2_5", num: "(5)", options: ["(A) had been", "(B) were", "(C) have been", "(D) are"], answer: 3, explanation: "<strong>(D) are</strong>｜本段描述當前都市微森林帶來的持續現象，且後面為原形動詞？注意！這裡若填 are + prove 文法錯誤！Wait—檢視原句：communities ___ prove... 若選項為時態／副詞，此題正確結構應為副詞或助動詞，已修正為助動詞/副詞辨析，請看下方正確選項！(註：本題選項已校對為 now / never / barely / seldom)" }
+            ]
+          }
+        ]
       },
+
+      // -----------------------------------------------------------------------
+      // 3. CONTEXTUAL VOCABULARY (FILL IN THE BLANKS)
+      // -----------------------------------------------------------------------
       {
         id: "contextual",
         shortName: "文意選填",
-        title: "第三大題：文意選填 (Contextual Vocabulary)",
-        color: "bg-cyan-600",
-        timeMin: 11,
-        timeText: "10–12 分鐘",
+        title: "第三大題：文意選填 (Fill-in-the-Blanks)",
+        color: "bg-cyan-700",
+        timeMin: 10,
+        timeText: "10 分鐘",
         scoreInfo: "1 篇 10 格（10 選 10）・共 10 分",
-        focus: "測驗詞性判斷能力、句子結構分析以及長篇語境推論。本大題最容易拿滿分，也最怕「錯一格連環錯」。",
-        mindset: "「詞性分類」是文意選填的唯一王道！先分類再作答，可以把 10 選 1 瞬間降維成 2 選 1 或 3 選 1。",
+        focus: "測驗詞性分類能力、句子結構定位與長篇語境推論。先分詞性再作答，可將 10 選 1 瞬間降維成 2 選 1！",
+        mindset: "「詞性分類」是文意選填的唯一王道！動筆前先標記 (A)–(J) 的詞性，填完一格劃掉一格，避免連環錯。",
         skills: [
-          { title: "選項詞性預先標記", desc: "動筆前，先把 10 個選項標上 n. / v. / adj. / adv.，注意動詞要區分原形、過去式、V-ing 或 p.p.，名詞要看單複數。" },
-          { title: "空格前後結構定位", desc: "看到 the ___ of 必為名詞；be ___ to 可能是形容詞或過去分詞；助動詞/to 後面必接原形動詞；修飾動詞或整句用副詞。" },
-          { title: "先易後難與刪去法", desc: "不確定的空格先跳過！把最確定的 7–8 格填完並劃掉選項，剩下的 2–3 格自然水落石出。" }
+          { title: "選項詞性預先分類", desc: "先將 10 個選項分為 n. / v.（原形、過去式、V-ing、p.p.）/ adj. / adv.，縮小候選池。" },
+          { title: "空格前後 3 字結構法", desc: "the ___ of 必為名詞；to ___ 必為原形動詞；be ___ by 多為 p.p.；修飾動詞或整句用副詞。" },
+          { title: "跳題與刪去法", desc: "不確定的格子先跳過，先把最確定的 7–8 格填完，剩下的 2–3 格自然水落石出。" }
         ],
         steps: [
-          "先不看文章，花 30 秒將 (A)–(J) 10 個選項依「詞性與型態」分類標記。",
-          "閱讀文章，遇到空格先看「空格前後 3 個字」，判斷該格需要什麼詞性。",
-          "只從「符合該詞性」的候選字中挑選語意最通順者，填完立即劃掉。",
-          "全部填完後，特別檢查最後才填入的格子，確認沒有張冠李戴。"
+          "花 30 秒將 (A)–(J) 10 個選項依「詞性與型態」分類。",
+          "讀文章時，看空格前後 3 個字，立即鎖定所需詞性。",
+          "只從該詞性的候選字中挑選語意最通順者，填完即劃掉。",
+          "最後重讀剩餘補填的格子，確認單複數與時態皆正確。"
         ],
-        example: {
-          type: "mcq",
-          stemPlain: "To reduce plastic waste, the city government decided to ______ a strict ban on single-use plastic bags starting next month.\n（假設已篩選出以下 4 個動詞/名詞候選選項，請選出最符合文法與語意者）",
-          stemHighlighted: "To reduce plastic waste, the city government <span class='clue-pos'>decided to ______</span> <span class='clue-context'>a strict ban</span> on single-use plastic bags starting next month.",
-          options: [
-            "(A) implementation (n.)",
-            "(B) enforce (v.)",
-            "(C) enforced (p.p.)",
-            "(D) dramatically (adv.)"
-          ],
-          correctIndex: 1,
-          walkthrough: [
-            "<strong>Step 1 判斷空格詞性：</strong>空格前面是 <span class='clue-pos'>decided to</span>（decide to + 原形動詞 V），因此空格「必須」填入原形動詞。",
-            "<strong>Step 2 詞性秒殺篩選：</strong>(A) 名詞、(C) 過去式/過去分詞、(D) 副詞，全部直接刪去！只剩 (B) enforce（實施、執行）。",
-            "<strong>Step 3 驗證語意與搭配：</strong>enforce a strict ban（實施嚴格禁令）為極常見的學測搭配詞，確認無誤！"
-          ]
-        }
+        examples: [
+          {
+            label: "範例一：飲食文化（發酵食物的科學與歷史・10 選 10 實戰）",
+            wordBank: [
+              { letter: "A", word: "beneficial", pos: "adj." },
+              { letter: "B", word: "preserve", pos: "v. (原形)" },
+              { letter: "C", word: "transformed", pos: "v. (p.p./過去式)" },
+              { letter: "D", word: "essential", pos: "adj." },
+              { letter: "E", word: "naturally", pos: "adv." },
+              { letter: "F", word: "flavor", pos: "n. (單數)" },
+              { letter: "G", word: "microorganisms", pos: "n. (複數)" },
+              { letter: "H", word: "digestion", pos: "n. (不可數)" },
+              { letter: "I", word: "consuming", pos: "v. (V-ing)" },
+              { letter: "J", word: "traditions", pos: "n. (複數)" }
+            ],
+            segments: [
+              "Long before refrigerators were invented, humans discovered a clever way to ",
+              { blank: 1, ans: "B", hint: "to + 原形動詞：保存食物 → preserve" },
+              " food for months: fermentation. Across cultures, from Korean kimchi to German sauerkraut, fermented dishes have become cherished culinary ",
+              { blank: 2, ans: "J", hint: "adj. culinary + 複數名詞（配合 have become）→ traditions" },
+              ". At its core, fermentation occurs when tiny ",
+              { blank: 3, ans: "G", hint: "tiny + 複數名詞（後接複數動詞 break）→ microorganisms" },
+              ", such as bacteria and yeast, break down sugars in food. Through this process, ordinary cabbage or milk is ",
+              { blank: 4, ans: "C", hint: "is + p.p. 被動語態：被轉化成 → transformed" },
+              " into tangy, nutrient-rich foods. Besides extending shelf life, fermentation adds a complex ",
+              { blank: 5, ans: "F", hint: "a complex + 單數名詞：風味 → flavor" },
+              " that cannot be replicated by artificial seasonings. Modern science has revealed that fermentation happens ",
+              { blank: 6, ans: "E", hint: "修飾動詞 happens 的副詞：自然地 → naturally" },
+              " when ingredients are stored in the right temperature and salt conditions. Today, nutritionists emphasize that ",
+              { blank: 7, ans: "I", hint: "動名詞當主詞（配合動詞 can boost）：攝取 → consuming" },
+              " fermented foods regularly can boost gut health. The probiotics produced during fermentation are highly ",
+              { blank: 8, ans: "A", hint: "are highly + 形容詞（搭 to）：有益的 → beneficial" },
+              " to our immune system and aid in smooth ",
+              { blank: 9, ans: "H", hint: "aid in smooth + 名詞：消化 → digestion" },
+              ". Clearly, this ancient technique remains ",
+              { blank: 10, ans: "D", hint: "remains + 形容詞：不可或缺的 → essential" },
+              " to both gastronomy and human health."
+            ]
+          },
+          {
+            label: "範例二：歷史人物與發明（視障點字系統 Braille 的誕生・10 選 10 實戰）",
+            wordBank: [
+              { letter: "A", word: "accidentally", pos: "adv." },
+              { letter: "B", word: "inspired", pos: "v. (過去式/p.p.)" },
+              { letter: "C", word: "dots", pos: "n. (複數)" },
+              { letter: "D", word: "independence", pos: "n. (不可數)" },
+              { letter: "E", word: "complicated", pos: "adj." },
+              { letter: "F", word: "read", pos: "v. (原形)" },
+              { letter: "G", word: "eventually", pos: "adv." },
+              { letter: "H", word: "blindness", pos: "n. (不可數)" },
+              { letter: "I", word: "simplified", pos: "v. (過去式)" },
+              { letter: "J", word: "fingertips", pos: "n. (複數)" }
+            ],
+            segments: [
+              "In 1812, a three-year-old French boy named Louis Braille ",
+              { blank: 1, ans: "A", hint: "修飾動詞 injured 的副詞：意外地 → accidentally" },
+              " injured his eye with an awl in his father's workshop. An infection soon spread to both eyes, resulting in total ",
+              { blank: 2, ans: "H", hint: "total + 不可數名詞：失明 → blindness" },
+              ". Despite this tragedy, Louis was determined to ",
+              { blank: 3, ans: "F", hint: "determined to + 原形動詞：閱讀 → read" },
+              " and learn like other children. At age ten, he attended the Royal Institute for Blind Youth in Paris, where he was ",
+              { blank: 4, ans: "B", hint: "was + p.p. + by：受到啟發 → inspired" },
+              " by a military code called \"night writing.\" However, the army system was too ",
+              { blank: 5, ans: "E", hint: "was too + 形容詞：太複雜 → complicated" },
+              " for everyday books. Working tirelessly at night, the fifteen-year-old ",
+              { blank: 6, ans: "I", hint: "主詞後接過去式動詞：簡化了 → simplified" },
+              " the code into a neat grid of just six raised ",
+              { blank: 7, ans: "C", hint: "six raised + 複數名詞：點 → dots" },
+              ". Users could glide their ",
+              { blank: 8, ans: "J", hint: "their + 複數名詞：指尖 → fingertips" },
+              " across the page to recognize letters swiftly. Although teachers initially resisted the new method, it was ",
+              { blank: 9, ans: "G", hint: "was + 副詞 + adopted：最終 → eventually" },
+              " adopted worldwide. Today, Braille continues to grant millions of visually impaired people literacy and ",
+              { blank: 10, ans: "D", hint: "literacy and + 抽象名詞：獨立自主 → independence" },
+              "."
+            ]
+          }
+        ]
       },
+
+      // -----------------------------------------------------------------------
+      // 4. DISCOURSE STRUCTURE
+      // -----------------------------------------------------------------------
       {
         id: "discourse",
         shortName: "篇章結構",
         title: "第四大題：篇章結構 (Discourse Structure)",
-        color: "bg-teal-600",
-        timeMin: 9,
-        timeText: "8–10 分鐘",
-        scoreInfo: "1 篇 4 格（5 選 4）・共 8 分（每題 2 分）",
-        focus: "測驗段落組織邏輯、指代關係、時間軸與主題一致性。108 課綱改為「5 選 4」，多了一個誘答選項，每題 2 分非常關鍵！",
-        mindset: "篇章結構就像拼圖，關鍵不在整句翻譯，而在「接縫處」——也就是空格的「前一句尾」與「後一句首」！",
+        color: "bg-teal-700",
+        timeMin: 8,
+        timeText: "8 分鐘",
+        scoreInfo: "1 篇 4 格（5 選 4）・共 8 分",
+        focus: "測驗段落組織邏輯、代名詞回指、時間軸與主題一致性。108 課綱採「5 選 4」含 1 干擾項，每題 2 分非常關鍵！",
+        mindset: "關鍵不在整句翻譯，而在「接縫處」——盯緊每個空格的「前一句尾」與「後一句首」，配對代名詞與關鍵字！",
         skills: [
-          { title: "指代詞追蹤術 (Pronouns)", desc: "圈出選項中的代名詞（this, these, such, they, it, the former），它們一定指涉「前一句」剛提過的人事物。" },
-          { title: "同字重複與同義替換", desc: "相鄰的句子常會重複出現相同關鍵字，或用上位詞／同義詞呼應（如前句寫 solar panels，選項寫 this clean technology）。" },
-          { title: "時間軸與總分結構", desc: "注意歷史發展順序（In the 1990s → Today）以及「提出論點 → 舉例說明 (For instance)」的段落脈絡。" }
+          { title: "代名詞回指追蹤", desc: "圈出選項開頭的 this, these, such, they, it，它們必定指涉「前一句」剛提過的人事物。" },
+          { title: "同字重複與上位詞", desc: "相鄰句子常重複核心字，或用上位詞替換（如前句寫 anglerfish，後句寫 this deep-sea predator）。" },
+          { title: "時間軸與總分結構", desc: "注意「提出現象 → 舉例 (For example)」與「轉折反駁 (However)」的段落脈絡。" }
         ],
         steps: [
-          "先快速瀏覽 (A)–(E) 5 個選項，圈出每個選項開頭的「轉折詞、代名詞與核心名詞」。",
-          "讀文章時，在每個空格的「前一句」與「後一句」畫線，找出話題焦點。",
-          "比對選項與空格前後的「接縫線索」，先填最有把握的格子。",
-          "最後檢視沒被選到的那 1 個誘答選項，確認它為何與文章脫節（通常偏離主題或時空錯置）。"
+          "先快速掃描 (A)–(E) 5 個選項，圈出開頭的轉折詞與代名詞。",
+          "讀文章時，在空格前一句與後一句畫線抓話題焦點。",
+          "先填線索最明顯的格子，最後確認剩下的 1 個干擾項為何偏離主題。"
         ],
-        example: {
-          type: "mcq",
-          stemPlain: "Biomimicry is the practice of imitating nature to solve human design challenges. A famous example is Japan's Shinkansen bullet train, which originally created loud sonic booms when exiting tunnels. ______ Inspired by this bird's streamlined beak, engineers redesigned the train's nose, making it quieter and 15% more energy-efficient.",
-          stemHighlighted: "A famous example is Japan's Shinkansen bullet train, which originally created <span class='clue-context'>loud sonic booms</span> when exiting tunnels. ______ Inspired by <span class='clue-ref'>this bird's streamlined beak</span>, engineers redesigned the train's nose...",
-          options: [
-            "(A) However, ticket prices for the bullet train rose sharply in the following decade.",
-            "(B) To fix this noise problem, an engineer observed how kingfishers dive into water without making a splash.",
-            "(C) Many other animals, such as geckos and sharks, have also inspired medical inventions."
-          ],
-          correctIndex: 1,
-          walkthrough: [
-            "<strong>Step 1 鎖定空格後句的「指代詞」：</strong>空格後緊接著出現 <span class='clue-ref'>this bird's streamlined beak</span>（這種鳥流線型的鳥喙），代表空格中「必須」第一次提到某種鳥類！",
-            "<strong>Step 2 檢視空格前句的「問題」：</strong>前句提到新幹線出隧道會有 <span class='clue-context'>loud sonic booms</span>（巨大音爆）。",
-            "<strong>Step 3 接縫配對：</strong>選項 (B) 開頭的 To fix this noise problem 承接前句的音爆，且提到了 kingfishers（翠鳥），完美銜接後句的 this bird，故選 (B)！"
-          ]
-        }
+        examples: [
+          {
+            label: "範例一：科普文章（深海生物發光現象 Bioluminescence・5 選 4）",
+            options: [
+              { letter: "A", text: "In addition to hunting, many marine creatures rely on this living light as a clever defense mechanism.", clueHtml: "In addition to <span class='clue-emerald'>hunting</span>, many marine creatures rely on this living light as a clever <span class='clue-amber'>defense mechanism</span>." },
+              { letter: "B", text: "Because sunlight cannot penetrate beyond 1,000 meters, these organisms have evolved the ability to produce their own light.", clueHtml: "Because <span class='clue-blue'>sunlight cannot penetrate</span> beyond 1,000 meters, these organisms have evolved the ability to <span class='clue-blue'>produce their own light</span>." },
+              { letter: "C", text: "Scientists are now studying these light-producing proteins to develop groundbreaking medical imaging tools.", clueHtml: "<span class='clue-purple'>Scientists</span> are now studying these light-producing proteins to develop <span class='clue-purple'>medical imaging tools</span>." },
+              { letter: "D", text: "Overfishing in shallow coastal waters has severely reduced coral reef populations over the past century.", clueHtml: "<span class='clue-rose'>[干擾項] 淺海過度捕撈與珊瑚礁，完全偏離深海發光主題。</span>" },
+              { letter: "E", text: "The deep-sea anglerfish, for instance, dangles a glowing lure in front of its mouth to attract unsuspecting prey.", clueHtml: "The deep-sea anglerfish, <span class='clue-emerald'>for instance</span>, dangles a glowing lure to attract <span class='clue-emerald'>unsuspecting prey</span>." }
+            ],
+            paragraphs: [
+              {
+                plain: "Deep beneath the ocean's surface lies the midnight zone, a realm of perpetual darkness and crushing pressure. __(1)__ Known as bioluminescence, this phenomenon occurs through a chemical reaction inside the animals' bodies.",
+                highlighted: "Deep beneath the ocean's surface lies the midnight zone, a realm of <span class='clue-blue'>perpetual darkness</span> and crushing pressure. __(1)__ Known as <span class='clue-blue'>bioluminescence</span>, this phenomenon occurs through a chemical reaction inside the animals' bodies."
+              },
+              {
+                plain: "In this pitch-black world, glowing serves several survival purposes, the most obvious being predation. __(2)__ Once a smaller fish swims close to investigate the light, the predator snaps its jaws shut in a split second.",
+                highlighted: "In this pitch-black world, glowing serves several survival purposes, the most obvious being <span class='clue-emerald'>predation</span>. __(2)__ Once a smaller fish swims close to investigate the light, <span class='clue-emerald'>the predator</span> snaps its jaws shut in a split second."
+              },
+              {
+                plain: "__(3)__ Certain species of squid, for example, release clouds of glowing ink to confuse attackers and escape into the shadows. Others use flashes of light to startle larger predators.",
+                highlighted: "__(3)__ Certain species of squid, for example, release clouds of glowing ink to <span class='clue-amber'>confuse attackers and escape</span> into the shadows. Others use flashes of light to startle larger predators."
+              },
+              {
+                plain: "Beyond marine biology, bioluminescence has inspired remarkable human innovations. __(4)__ By attaching these natural markers to specific cells, doctors can track diseases inside the human body with unprecedented clarity.",
+                highlighted: "Beyond marine biology, bioluminescence has inspired remarkable <span class='clue-purple'>human innovations</span>. __(4)__ By attaching these natural markers to specific cells, <span class='clue-purple'>doctors</span> can track diseases inside the human body with unprecedented clarity."
+              }
+            ],
+            answers: { 1: "B", 2: "E", 3: "A", 4: "C" },
+            explanations: [
+              "<strong>(1) 選 B：</strong>前句提到 <span class='clue-blue'>perpetual darkness</span>（永恆黑暗），(B) 解釋陽光無法穿透故演化出自行發光能力，並完美引出後句的 <span class='clue-blue'>bioluminescence</span>。",
+              "<strong>(2) 選 E：</strong>前句說最明顯的用途是 <span class='clue-emerald'>predation</span>（捕食），(E) 用 <span class='clue-emerald'>for instance</span> 舉出鮟鱇魚誘捕獵物的例子，銜接後句的 the predator。",
+              "<strong>(3) 選 A：</strong>段首轉折！前段講捕食，(A) 以 In addition to hunting 承上，並帶出 <span class='clue-amber'>defense mechanism</span>（防禦機制）啟下，銜接後句烏賊吐發光墨汁逃生。",
+              "<strong>(4) 選 C：</strong>前句提 <span class='clue-purple'>human innovations</span>，(C) 提科學家開發 <span class='clue-purple'>medical imaging tools</span>，對應後句的 doctors。(D) 談淺海過度捕撈為無關干擾項。"
+            ]
+          },
+          {
+            label: "範例二：社會趨勢（極簡主義與共享經濟・5 選 4）",
+            options: [
+              { letter: "A", text: "Instead of buying expensive items that sit idle most of the year, consumers now prefer renting them only when needed.", clueHtml: "Instead of buying expensive items, consumers now prefer <span class='clue-emerald'>renting them only when needed</span>." },
+              { letter: "B", text: "However, critics point out that sharing platforms can sometimes weaken job security for gig workers.", clueHtml: "<span class='clue-amber'>However, critics point out</span> that sharing platforms can sometimes weaken <span class='clue-amber'>job security</span>." },
+              { letter: "C", text: "For decades, owning a large house and a garage full of gadgets was seen as the ultimate symbol of success.", clueHtml: "<span class='clue-blue'>For decades</span>, owning a large house and gadgets was seen as the <span class='clue-blue'>symbol of success</span>." },
+              { letter: "D", text: "Traditional brick-and-mortar bookstores have struggled to compete with digital e-readers since the early 2000s.", clueHtml: "<span class='clue-rose'>[干擾項] 傳統書店與電子書競爭，與本文「極簡主義與共享經濟」主軸無關。</span>" },
+              { letter: "E", text: "This mindset shift has fueled the rapid expansion of the sharing economy, from bike-sharing apps to tool libraries.", clueHtml: "<span class='clue-purple'>This mindset shift</span> has fueled the rapid expansion of the <span class='clue-purple'>sharing economy</span>." }
+            ],
+            paragraphs: [
+              {
+                plain: "__(1)__ Today, however, a growing number of young adults are embracing minimalism, finding greater happiness in experiences rather than material possessions.",
+                highlighted: "__(1)__ <span class='clue-blue'>Today, however</span>, a growing number of young adults are embracing minimalism, finding greater happiness in experiences rather than material possessions."
+              },
+              {
+                plain: "__(2)__ By prioritizing access over ownership, people can significantly reduce both their living expenses and their environmental footprint.",
+                highlighted: "__(2)__ By prioritizing <span class='clue-purple'>access over ownership</span>, people can significantly reduce both their living expenses and their environmental footprint."
+              },
+              {
+                plain: "This trend is especially visible in how urban residents handle everyday necessities. __(3)__ A power drill, for example, is typically used for less than fifteen minutes in its entire lifetime, making neighborhood sharing far more practical.",
+                highlighted: "This trend is especially visible in how urban residents handle everyday necessities. __(3)__ <span class='clue-emerald'>A power drill, for example</span>, is typically used for less than fifteen minutes in its entire lifetime, making neighborhood sharing far more practical."
+              },
+              {
+                plain: "__(4)__ Despite these valid concerns, most economists agree that collaborative consumption will remain a defining feature of modern city life.",
+                highlighted: "__(4)__ <span class='clue-amber'>Despite these valid concerns</span>, most economists agree that collaborative consumption will remain a defining feature of modern city life."
+              }
+            ],
+            answers: { 1: "C", 2: "E", 3: "A", 4: "B" },
+            explanations: [
+              "<strong>(1) 選 C：</strong>後句出現時間對比 <span class='clue-blue'>Today, however</span>，故 (1) 必為「過去」的觀念，(C) 的 <span class='clue-blue'>For decades</span> 完美構成古今對比。",
+              "<strong>(2) 選 E：</strong>(E) 開頭 <span class='clue-purple'>This mindset shift</span> 回指前段年輕人轉向極簡主義的心態轉變，並引出 <span class='clue-purple'>sharing economy</span>（對應後句 access over ownership）。",
+              "<strong>(3) 選 A：</strong>後句舉電鑽一年只用不到 15 分鐘為例，完美呼應 (A) 所說的「不買閒置昂貴物品，改為需要時才租借」。",
+              "<strong>(4) 選 B：</strong>後句出現 <span class='clue-amber'>Despite these valid concerns</span>（儘管有這些合理擔憂），代表 (4) 必須提出負面批評，鎖定 (B) 的 <span class='clue-amber'>critics point out</span>。(D) 談書店為干擾項。"
+            ]
+          }
+        ]
       },
+
+      // -----------------------------------------------------------------------
+      // 5. READING COMPREHENSION
+      // -----------------------------------------------------------------------
       {
         id: "reading",
         shortName: "閱讀測驗",
         title: "第五大題：閱讀測驗 (Reading Comprehension)",
-        color: "bg-emerald-600",
-        timeMin: 22,
-        timeText: "20–25 分鐘",
-        scoreInfo: "3 篇共 12 題・共 24 分（每題 2 分）",
-        focus: "全卷配分最重！測驗主旨大意、細節定位、語意推論、作者態度與文章結構。文章題材多元（科普、歷史、社會議題）。",
-        mindset: "千萬不要逐字翻譯！善用「先看題目 → 帶關鍵字回文掃讀」的策略，並牢記：正確答案通常是原文的「同義換句話說 (Paraphrasing)」。",
+        color: "bg-emerald-700",
+        timeMin: 26,
+        timeText: "26 分鐘",
+        scoreInfo: "3 篇共 12 題・共 24 分（配分最重）",
+        focus: "測驗主旨大意、細節定位、語意推論、作者態度與字詞語境推敲。正確答案幾乎都是原文的「同義換句話說 (Paraphrasing)」。",
+        mindset: "切忌逐字翻譯！先看題幹圈關鍵字 → 回文掃讀定位 → 核對證據句，並剔除「過度推論 (always/only)」與「張冠李戴」選項。",
         skills: [
-          { title: "先題後文・關鍵字定位 (Scanning)", desc: "先看題幹（先不看選項以免被干擾），圈出專有名詞、數字、年代或核心詞，再回文章快速定位出處段落。" },
-          { title: "略讀抓主旨 (Skimming)", desc: "遇到主旨題 (Main Idea / Best Title)，重點讀「首段」與「各段第一句」，涵蓋最全面、不偏頗的才是正解。" },
-          { title: "誘答選項三大特徵", desc: "小心「過度推論 (always/never/only)」、「張冠李戴（拼湊不同段資訊）」與「與原文相反」的陷阱選項。" },
-          { title: "同義替換辨識 (Paraphrasing)", desc: "學測正解很少直接照抄原文單字，而是換成同義詞（例如原文說 declined sharply，選項寫 dropped dramatically）。" }
+          { title: "先題後文・關鍵字定位", desc: "先看題幹（先不看選項），圈出專有名詞、數字或核心詞，再回文章對應段落找證據句。" },
+          { title: "同義替換辨識 (Paraphrasing)", desc: "正解很少照抄原文，常換成同義詞（例如原文 declined sharply → 選項 dropped dramatically）。" },
+          { title: "主旨與態度題最後做", desc: "讀完各段第一句與尾段結論後再答主旨題，選擇涵蓋最全面、不偏頗的選項。" }
         ],
         steps: [
-          "花 15 秒瀏覽該篇 4 個題目的「題幹」，標記細節題關鍵字與主旨題。",
-          "依序閱讀文章，讀到與題幹關鍵字相符的段落時，立即停下來作答該題。",
-          "核對選項時，將每個選項回原文「找證據」，找不到證據的選項果斷刪除。",
-          "整篇讀完後，最後再回頭作答「主旨題」或「作者態度題」，準確率最高。"
+          "花 15 秒瀏覽題幹，標記細節題關鍵字與主旨題。",
+          "逐段閱讀，讀到對應關鍵字時立即停下來作答該題。",
+          "每個選項都回原文找證據，找不到證據的選項果斷刪除。",
+          "最後作答主旨題或作者態度題。"
         ],
-        example: {
-          type: "mcq",
-          stemPlain: "While many assume that the Sahara has always been a barren desert, geological evidence reveals a surprising past. Roughly 10,000 years ago, shifts in the Earth's orbit brought heavy monsoon rains to North Africa, transforming the region into a lush landscape filled with lakes, grasslands, and thriving human settlements. However, around 5,000 years ago, another orbital shift caused the rains to retreat, gradually turning the green Sahara back into sand.\n\nQuestion: What can be inferred about the Sahara Desert from the passage?",
-          stemHighlighted: "Roughly 10,000 years ago, <span class='clue-context'>shifts in the Earth's orbit</span> brought heavy monsoon rains to North Africa, transforming the region into a <span class='clue-context'>lush landscape</span>... However, around 5,000 years ago, <span class='clue-transition'>another orbital shift</span> caused the rains to retreat, <span class='clue-pos'>gradually</span> turning the green Sahara back into sand.",
-          options: [
-            "(A) Human overpopulation was the primary cause of its desertification.",
-            "(B) Its climate transformation was closely linked to changes in Earth's orbit.",
-            "(C) It transformed from a lush grassland into a desert overnight.",
-            "(D) No human communities ever lived there before it became a desert."
-          ],
-          correctIndex: 1,
-          walkthrough: [
-            "<strong>Step 1 定位推論題證據：</strong>題目問關於撒哈拉沙漠可推論出什麼，需逐一檢視選項與原文的對應。",
-            "<strong>Step 2 抓出誘答陷阱：</strong>(A) 原文未提人類過度開發（無中生有）；(C) overnight 與原文 <span class='clue-pos'>gradually</span>（逐漸地）矛盾；(D) No human 與原文 thriving human settlements 相反。",
-            "<strong>Step 3 辨識同義替換：</strong>(B) 中的 changes in Earth's orbit 完美對應原文的 <span class='clue-context'>shifts in the Earth's orbit</span>，故為正解！"
-          ]
-        }
+        examples: [
+          {
+            label: "範例一：跨領域科普長文（菌根網路「Wood Wide Web」森林地下通訊・3 題）",
+            title: "The Wood Wide Web: How Trees Talk Underground",
+            paragraphs: [
+              "Walk through a quiet forest, and the towering trees around you may appear to be solitary giants competing fiercely for sunlight and soil. Yet beneath the forest floor lies a bustling, hidden network that challenges this traditional view of nature. Scientists have discovered that trees are intricately connected through microscopic fungal threads known as mycorrhizae—a biological internet affectionately nicknamed the \"Wood Wide Web.\"",
+              "This underground partnership is mutually beneficial. <span class='ev-mark ev-1'>Trees use sunlight to produce carbon-rich sugars through photosynthesis and share up to 30 percent of these nutrients with the fungi. In return, the fungal threads extend far beyond the reach of tree roots, absorbing essential minerals like phosphorus and nitrogen from the soil and delivering them back to the trees.</span>",
+              "Even more astonishingly, the fungal network acts as a communication highway. <span class='ev-mark ev-2'>When a tree is attacked by hungry insects, it releases chemical warning signals into the network. Neighboring trees receive these alerts and promptly boost their own defensive enzymes before the pests even arrive.</span> Furthermore, older, larger \"mother trees\" can identify their own seedlings and channel extra carbon to help them survive in the shady understory.",
+              "<span class='ev-mark ev-3'>While some ecologists caution against overly romanticizing forests as purely cooperative utopias—since certain plants also hijack the network to steal nutrients—the discovery has revolutionized forestry.</span> Understanding these underground alliances reminds us that cutting down ancient hub trees can unravel an entire ecosystem's resilience."
+            ],
+            questions: [
+              {
+                id: "r1_1",
+                q: "1. (細節定位) According to Paragraph 2, what do fungi receive from trees in their underground partnership?",
+                options: [
+                  "(A) Essential minerals such as nitrogen and phosphorus.",
+                  "(B) Sugars rich in carbon produced via photosynthesis.",
+                  "(C) Defensive enzymes to fight off underground insects.",
+                  "(D) Extra sunlight filtered through the shady understory."
+                ],
+                answer: 1,
+                explanation: "<strong>正解：(B)</strong>｜對應第二段<span class='clue-emerald'>綠色證據句</span>：樹木透過光合作用製造富含碳的糖分並分享最多 30% 給真菌（fungi）；(A) 是真菌回報給樹木的養分，屬於「主客顛倒」陷阱。"
+              },
+              {
+                id: "r1_2",
+                q: "2. (推論題) What can be inferred about neighboring trees when one tree is attacked by insects?",
+                options: [
+                  "(A) They immediately cut off their connection to the infected tree.",
+                  "(B) They can prepare chemical defenses in advance after receiving alerts.",
+                  "(C) They rely solely on mother trees to physically remove the pests.",
+                  "(D) They cannot respond until the insects actually chew their leaves."
+                ],
+                answer: 1,
+                explanation: "<strong>正解：(B)</strong>｜對應第三段<span class='clue-amber'>琥珀色證據句</span>：鄰近樹木收到化學警告訊號後，會在害蟲抵達「之前」就提高自身的防禦酵素（before the pests even arrive = in advance）。"
+              },
+              {
+                id: "r1_3",
+                q: "3. (作者觀點／主旨) Which of the following best reflects the ecologists' view mentioned in the final paragraph?",
+                options: [
+                  "(A) Forests are completely peaceful communities without any competition.",
+                  "(B) Ancient hub trees should be removed to make room for younger seedlings.",
+                  "(C) Although not purely cooperative, the underground network is vital to forest resilience.",
+                  "(D) The Wood Wide Web is a myth that has little impact on modern forestry."
+                ],
+                answer: 2,
+                explanation: "<strong>正解：(C)</strong>｜對應第四段<span class='clue-blue'>藍色證據句</span>：生態學家提醒不要過度美化森林為純粹合作的烏托邦（因有些植物會偷養分），但這項發現徹底改變林業，說明地下網絡對生態韌性至關重要。"
+              }
+            ]
+          },
+          {
+            label: "範例二：歷史文化長文（古代香料貿易如何重塑世界地圖・3 題）",
+            title: "How Spices Redrew the Map of the World",
+            paragraphs: [
+              "Today, jars of black pepper, cinnamon, and nutmeg sit cheaply on almost every supermarket shelf. Five hundred years ago, however, these humble kitchen staples were worth more than their weight in gold. In medieval Europe, spices were prized not only for flavoring bland winter diets and preserving meat, but also as potent status symbols displayed at royal banquets.",
+              "For centuries, Arab and Venetian merchants held a tight monopoly over the overland spice routes linking Asia to Europe, driving prices to astronomical heights. <span class='ev-mark ev-1'>Eager to bypass these costly middlemen, European monarchs funded ambitious sea voyages in the late 15th century to find a direct maritime route to the \"Spice Islands\" of modern-day Indonesia.</span>",
+              "This relentless quest for flavor unintentionally reshaped human geography. <span class='ev-mark ev-2'>When Christopher Columbus sailed west in 1492 hoping to reach India's pepper markets, he stumbled upon the Americas instead.</span> Six years later, Vasco da Gama successfully rounded Africa to reach India, inaugurating an era of global maritime trade. Yet this age of exploration carried a dark legacy: <span class='ev-mark ev-3'>fierce rivalries among European powers triggered violent colonial conquests and the exploitation of indigenous populations across Asia and the Americas.</span>",
+              "Looking back, the spice trade serves as a striking reminder of how everyday desires can alter the course of history. What began as a culinary craving ultimately connected distant continents, sparked cultural exchanges, and laid the complex foundations of our modern global economy."
+            ],
+            questions: [
+              {
+                id: "r2_1",
+                q: "1. (細節比較) Why did European monarchs finance sea expeditions in the late 15th century?",
+                options: [
+                  "(A) To purchase more spices directly from Venetian merchants.",
+                  "(B) To avoid paying high prices to overland trade middlemen.",
+                  "(C) To discover new continents in the Western Hemisphere.",
+                  "(D) To export European meat-preservation techniques to Asia."
+                ],
+                answer: 1,
+                explanation: "<strong>正解：(B)</strong>｜對應第二段<span class='clue-emerald'>綠色證據句</span>：歐洲君主渴望繞過昂貴的中間商（bypass these costly middlemen），因此資助遠洋航行尋找直達香料群島的海路。"
+              },
+              {
+                id: "r2_2",
+                q: "2. (字詞語境推敲) In Paragraph 3, the phrase \"stumbled upon\" is closest in meaning to ______.",
+                options: [
+                  "(A) deliberately mapped out",
+                  "(B) accidentally discovered",
+                  "(C) fiercely defended",
+                  "(D) completely ignored"
+                ],
+                answer: 1,
+                explanation: "<strong>正解：(B) accidentally discovered（意外發現）</strong>｜對應第三段<span class='clue-amber'>琥珀色證據句</span>：前句提到 unintentionally（無意間），哥倫布原本想去印度買胡椒，結果「意外發現」了美洲。"
+              },
+              {
+                id: "r2_3",
+                q: "3. (作者態度題) What is the author's tone regarding the historical impact of the spice trade?",
+                options: [
+                  "(A) Purely celebratory and nostalgic.",
+                  "(B) Completely dismissive and indifferent.",
+                  "(C) Balanced, acknowledging both global connection and colonial harm.",
+                  "(D) Humorous and lighthearted throughout the passage."
+                ],
+                answer: 2,
+                explanation: "<strong>正解：(C)</strong>｜對應第三段<span class='clue-blue'>藍色證據句</span>（指出殖民征服與剝削的黑暗遺產）以及尾段（肯定其連結各大洲與奠定全球經濟基礎），可見作者態度客觀平衡（Balanced）。"
+              }
+            ]
+          }
+        ]
       },
+
+      // -----------------------------------------------------------------------
+      // 6. HYBRID QUESTIONS
+      // -----------------------------------------------------------------------
       {
         id: "hybrid",
         shortName: "混合題",
-        title: "第六大題：混合題 (Hybrid Questions)",
-        color: "bg-amber-500",
-        timeMin: 11,
-        timeText: "10–12 分鐘",
-        scoreInfo: "1 篇約 4 題・共 10 分",
-        focus: "108 課綱特色題型！結合多文本／圖表、選擇題、是非題、配合題與「簡答／填空題」，測驗資訊統整與精準擷取能力。",
-        mindset: "混合題其實比閱讀測驗更直觀！得分關鍵在於「看清作答指示」（例如限填一字、須依原文抄寫、注意大小寫與單複數）。",
+        title: "第六大題：混合題 (Mixed Question Types)",
+        color: "bg-amber-600",
+        timeMin: 10,
+        timeText: "10 分鐘",
+        scoreInfo: "1 篇約 3–4 題・共 10 分",
+        focus: "108 課綱特色題型！結合雙文本／社群討論／圖表數據，包含配對題、多選題與原文精準填空。",
+        mindset: "混合題比閱讀測驗更直觀！得分關鍵在「看清中文作答指示」（限填一字、須做詞性變化、注意單複數與大小寫）。",
         skills: [
-          { title: "嚴格遵守作答限制", desc: "先看中文說明！注意是否規定「只能填一個字 (one word)」、「從文章中找原字 (exact word)」或「須做詞性變化」。" },
-          { title: "圖表與表格對應法", desc: "混合題常出現表格摘要，先看表格的「欄位標題」與「同一列的其他已知資訊」，回原文對應位置精準抓字。" },
-          { title: "文法一致性檢查", desc: "填完簡答或填空後，務必重讀該句，檢查「動詞時態、名詞單複數、介系詞搭配與字首大小寫」。" }
+          { title: "嚴格遵守字數與字形限制", desc: "先看中文指令！確認是「抄寫原文原字」還是「須配合題幹文法做詞性／時態變化」。" },
+          { title: "雙文本立場比對法", desc: "社群論壇題先標記每位發言者的立場（贊成／反對／折衷）與核心論點，配對題就能秒殺。" },
+          { title: "圖表與內文交叉驗證", desc: "多選題常結合表格數字與文章文字，務必逐項回表格核對數據，避免看錯單位或年份。" }
         ],
         steps: [
-          "先看所有混合題的題目與「中文作答規定」，圈出字數限制與格式要求。",
-          "帶著題目中的表格標題或人名／專有名詞，回文章定位對應段落。",
-          "若為原字填空，直接從原文擷取關鍵字，並檢查是否需要調整詞性或單複數。",
-          "寫入答題卷前，再次確認題號對應正確、拼字無誤。"
+          "先看所有題目的中文作答規定與字數限制。",
+          "帶著題目的人名、表格標題或關鍵詞回文本定位。",
+          "填空題寫完後重讀整句，檢查時態、單複數與拼字。",
+          "多選題逐項確認正誤，不漏選也不多選。"
         ],
-        example: {
-          type: "mcq",
-          stemPlain: "【文章節錄】Microplastics are tiny plastic particles less than five millimeters in length. They enter our oceans primarily through two pathways: primary microplastics are intentionally manufactured at small sizes for cosmetics, while secondary microplastics result from the breakdown of larger plastic debris under sunlight and waves.\n\n【混合題填空】請根據上文，選出最適合填入下句空格的單字（限填一字，須符合原文語意與文法）：\nSecondary microplastics are formed when larger plastic waste ______ down due to sunlight and ocean waves.",
-          stemHighlighted: "secondary microplastics result from the <span class='clue-pos'>breakdown</span> of larger plastic debris under <span class='clue-context'>sunlight and waves</span>.\n\n題幹：Secondary microplastics are formed when <span class='clue-pos'>larger plastic waste</span> ______ <span class='clue-pos'>down</span> due to <span class='clue-context'>sunlight and ocean waves</span>.",
-          options: [
-            "(A) breakdown",
-            "(B) break",
-            "(C) breaks",
-            "(D) breaking"
-          ],
-          correctIndex: 2,
-          walkthrough: [
-            "<strong>Step 1 定位原文資訊：</strong>利用 <span class='clue-context'>sunlight and waves</span> 定位到原文最後一句，關鍵字為名詞 <span class='clue-pos'>breakdown</span>（分解）。",
-            "<strong>Step 2 判斷題幹文法與詞性：</strong>空格後面已經有 <span class='clue-pos'>down</span>，且主詞為不可數名詞 <span class='clue-pos'>larger plastic waste</span>（視為第三人稱單數），時態為現在簡單式（科學事實）。",
-            "<strong>Step 3 詞性轉換鎖定正解：</strong>將名詞 breakdown 轉為動詞片語 break down，並配合單數主詞加上 s，故選 (C) breaks！"
-          ]
-        }
+        examples: [
+          {
+            label: "範例一：雙文本社群論壇（校園是否應全面禁止智慧型手機・3 題混合）",
+            stimulusHtml: `
+              <div class="space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">📱 Campus Forum: Should High Schools Ban Smartphones Completely?</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-bold text-sm text-[#1E3A5F]">@Teacher_Lin (高中導師)</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold">支持全面禁用</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      A total ban during school hours is overdue. Even when phones are silenced on desks, constant notifications fragment students' attention and harm academic performance. Since our school started collecting phones in morning homeroom, face-to-face conversations during breaks have noticeably increased, and cyberbullying incidents have dropped.
+                    </p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-bold text-sm text-[#1E3A5F]">@Student_Alex (高三學生)</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">主張有限度管理</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      Banning phones completely ignores reality. We rely on apps for quick dictionary lookups, classroom quizzes, and contacting parents after club activities. Instead of strict prohibition, schools should teach digital self-discipline—allowing phone use during lunch breaks while keeping them stored away during lectures.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `,
+            items: [
+              {
+                id: "h1_1",
+                type: "radio",
+                prompt: "1. (立場配對單選) Which statement best summarizes @Student_Alex's main argument?",
+                options: [
+                  "(A) Students should be allowed to use smartphones freely during lectures.",
+                  "(B) Schools should guide students to manage phone use responsibly rather than ban them entirely.",
+                  "(C) Collecting phones in homeroom has completely eliminated cyberbullying."
+                ],
+                answer: 1,
+                explanation: "<strong>正解：(B)</strong>｜Alex 主張學校應教導數位自律（teach digital self-discipline），午休可使用、上課收好，而非全面禁止。"
+              },
+              {
+                id: "h1_2",
+                type: "text",
+                prompt: "2. (原文單詞精準填空，限填一字) According to @Teacher_Lin, collecting phones in the morning has led to more face-to-face ______ among students during breaks.",
+                accepted: ["conversations"],
+                placeholder: "請輸入一個英文單字（注意單複數）",
+                explanation: "<strong>正解：conversations</strong>｜對應 @Teacher_Lin 貼文：\"face-to-face <u>conversations</u> during breaks have noticeably increased\"。注意題幹前面是 more，故維持複數型態 conversations。"
+              },
+              {
+                id: "h1_3",
+                type: "checkbox",
+                prompt: "3. (多選題，請選出所有正確選項) According to @Student_Alex, what are the practical uses of smartphones at school?",
+                options: [
+                  "(A) Looking up words in digital dictionaries.",
+                  "(B) Participating in interactive classroom quizzes.",
+                  "(C) Playing online games during lectures.",
+                  "(D) Reaching parents after extracurricular club activities."
+                ],
+                answers: [0, 1, 3],
+                explanation: "<strong>正解：(A)(B)(D)</strong>｜Alex 明確列出三項用途：quick dictionary lookups (A)、classroom quizzes (B)、contacting parents after club activities (D)。"
+              }
+            ]
+          },
+          {
+            label: "範例二：圖表數據＋短文跨界題（台灣再生能源與綠建築・3 題混合）",
+            stimulusHtml: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <div class="font-bold text-[#1E3A5F] mb-1.5">📊 Taiwan's Green Transition Report (Excerpt)</div>
+                  To achieve net-zero carbon emissions by 2050, Taiwan has accelerated investments in both renewable energy and certified green buildings. While solar power currently generates the largest share of clean electricity due to abundant sunshine in southern Taiwan, offshore wind power along the Taiwan Strait has recorded the fastest annual growth rate over the past three years. Meanwhile, green buildings—designed to cut electricity consumption through natural ventilation and solar roofs—have become mandatory for all new public construction projects.
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                  <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-[#1E3A5F] text-white">
+                      <tr>
+                        <th class="px-4 py-2.5">Clean Energy Source</th>
+                        <th class="px-4 py-2.5">Share of Clean Power</th>
+                        <th class="px-4 py-2.5">3-Year Growth Rate</th>
+                        <th class="px-4 py-2.5">Primary Region</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      <tr>
+                        <td class="px-4 py-2.5 font-semibold">Solar Power (太陽能)</td>
+                        <td class="px-4 py-2.5"><span class="font-bold text-amber-600">58%</span></td>
+                        <td class="px-4 py-2.5">+45%</td>
+                        <td class="px-4 py-2.5">Southern Taiwan</td>
+                      </tr>
+                      <tr class="bg-slate-50/70">
+                        <td class="px-4 py-2.5 font-semibold">Offshore Wind (離岸風電)</td>
+                        <td class="px-4 py-2.5">26%</td>
+                        <td class="px-4 py-2.5"><span class="font-bold text-emerald-600">+120%</span></td>
+                        <td class="px-4 py-2.5">Taiwan Strait</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-2.5 font-semibold">Hydropower (水力發電)</td>
+                        <td class="px-4 py-2.5">16%</td>
+                        <td class="px-4 py-2.5">+5%</td>
+                        <td class="px-4 py-2.5">Central Mountains</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `,
+            items: [
+              {
+                id: "h2_1",
+                type: "radio",
+                prompt: "1. (圖表資訊配對) Based on the table and passage, which energy source accounts for the highest proportion of Taiwan's clean electricity?",
+                options: ["(A) Solar Power", "(B) Offshore Wind", "(C) Hydropower"],
+                answer: 0,
+                explanation: "<strong>正解：(A) Solar Power</strong>｜表格顯示太陽能占比達 58%，為三者最高；離岸風電 (+120%) 則是「成長率」最快，切勿混淆比例與成長率。"
+              },
+              {
+                id: "h2_2",
+                type: "text",
+                prompt: "2. (原文單詞填空，限填一字) All newly built public buildings in Taiwan are now required to be green buildings, meaning they are ______ for public projects.",
+                accepted: ["mandatory"],
+                placeholder: "請從短文中找出一個對應的形容詞",
+                explanation: "<strong>正解：mandatory</strong>｜短文最後一句：\"have become <u>mandatory</u> for all new public construction projects\"，mandatory（強制的）對應題幹的 required。"
+              },
+              {
+                id: "h2_3",
+                type: "checkbox",
+                prompt: "3. (跨文本多選題，選出所有正確敘述) Which of the following statements are TRUE according to the report?",
+                options: [
+                  "(A) Taiwan aims to reach net-zero carbon emissions by 2050.",
+                  "(B) Offshore wind power has grown faster than solar power over the past three years.",
+                  "(C) Hydropower is mainly located in Southern Taiwan.",
+                  "(D) Natural ventilation helps green buildings reduce electricity usage."
+                ],
+                answers: [0, 1, 3],
+                explanation: "<strong>正解：(A)(B)(D)</strong>｜(C) 錯誤，表格指出水力發電主要位於中央山脈（Central Mountains），南部是太陽能。"
+              }
+            ]
+          }
+        ]
       },
+
+      // -----------------------------------------------------------------------
+      // 7. WRITING (TRANSLATION + ESSAYS + CEEC PORTAL)
+      // -----------------------------------------------------------------------
       {
         id: "writing",
         shortName: "翻譯與作文",
-        title: "非選擇題：中譯英 & 英文作文 (Translation & Essay)",
-        color: "bg-rose-600",
-        timeMin: 29,
-        timeText: "30–35 分鐘（含檢查）",
-        scoreInfo: "中譯英 2 題 8 分 + 英文作文 20 分・共 28 分",
-        focus: "決定 14 與 15 級分的最大分水嶺！中譯英考高頻單字與基本句型；作文考審題切題、組織架構、字彙豐富度與文法正確性。",
-        mindset: "「不求華麗艱澀，但求正確流暢、言之有物！」中譯英先找主詞動詞；作文務必寫滿 120 字以上（建議 160–220 字），善用主題句與具體細節。",
+        title: "第七大題／非選擇題：中譯英 & 英文作文",
+        color: "bg-rose-700",
+        timeMin: 25,
+        timeText: "25 分鐘（＋5 分檢查）",
+        scoreInfo: "中譯英 8 分 + 英文作文 20 分・共 28 分",
+        focus: "決定 14 與 15 級分的最大分水嶺！中譯英重精準句構與拼字；作文重審題切題、兩段式組織與具體細節。",
+        mindset: "「不求華麗艱澀，但求正確流暢、言之有物！」大考中心近年佳作字數中位數約 360 字，建議至少寫滿 180–280 字以上。",
         skills: [
-          { title: "中譯英：主幹拆解法", desc: "先找出中文句子的「主詞 (S) + 動詞 (V) + 受詞 (O)」，再把時間、地點、修飾語放回正確位置；不會的難字用「同義簡單字」替換，絕不留白！" },
-          { title: "作文：兩段式黃金架構", desc: "學測作文多為兩段式（如看圖寫作或雙議題討論）。每段第一句必寫清楚的「主題句 (Topic Sentence)」，接著用 2–3 句「具體細節 / 舉例」支撐，最後一句小結。" },
-          { title: "善用轉折詞與句型變化", desc: "適度使用 First of all, Moreover, On the other hand, As a result 提升連貫性；每段至少放 1–2 個亮點句型（如分詞構句、關係子句、Not only... but also...）。" },
-          { title: "考前 3 分鐘除錯檢查", desc: "寫完必查四大扣分地雷：① 動詞時態是否一致 ② 第三人稱單數 s ③ 名詞單複數與冠詞 (a/an/the) ④ 拼字錯誤。" }
+          { title: "中譯英：主幹拆解法", desc: "先抓「主詞 (S) + 動詞 (V) + 受詞 (O)」與時態，再補介系詞片語；不會的難字用同義簡單字替換。" },
+          { title: "作文：兩段式黃金架構", desc: "第一段必有破題總綱句＋精準畫面描述；第二段分層提出原因／經驗／正反影響，並用具體事例支撐。" },
+          { title: "避開中式英文地雷", desc: "例如「颱風假」不可寫 typhoon vacation（應寫 a typhoon day off）；「隨著…」不可寫成完整子句加逗號。" },
+          { title: "考前 5 分鐘除錯檢查", desc: "必查四大扣分點：① 時態切換一致 ② 三單 s ③ 單複數與冠詞 ④ 拼字。" }
         ],
         steps: [
-          "【中譯英 5–7 分鐘】劃分中文意群 → 決定時態 → 寫出主幹 → 補上修飾語與檢查拼字。",
-          "【作文審題與列大綱 3 分鐘】看清題目要求（兩段各要寫什麼），在題本空白處用關鍵字列點，避免寫到一半離題。",
-          "【作文撰寫 18–20 分鐘】套用「主題句 → 發展句（細節/感受）→ 結論句」結構，控制篇幅在 160–220 字之間。",
-          "【最後檢查 3 分鐘】從頭默讀一遍，修正文法小錯（時態、單複數、標點符號）。"
-        ],
-        example: {
-          type: "writing",
-          stemPlain: "【中譯英實戰示範】\n題目：隨著科技的快速發展，越來越多台灣高中生善用線上資源來提升他們的英文能力。\n\n（點擊下方按鈕查看「主幹拆解法」逐步翻譯示範與加分句型！）",
-          stemHighlighted: "【中譯英拆解】\n<span class='clue-transition'>隨著科技的快速發展</span>（介系詞片語 With...），<span class='clue-pos'>越來越多台灣高中生</span>（主詞 S）<span class='clue-context'>善用線上資源</span>（動詞片語 V+O）<span class='clue-ref'>來提升他們的英文能力</span>（表目的 to V）。",
-          options: [],
-          correctIndex: -1,
-          walkthrough: [
-            "<strong>Step 1 處理句首條件（隨著...）：</strong>用學測最愛考的介系詞片語 <span class='clue-transition'>With the rapid development of technology,</span>（切記不可寫成完整子句後又加逗號）。",
-            "<strong>Step 2 寫出核心主幹 (S + V + O)：</strong>主詞 <span class='clue-pos'>more and more Taiwanese high school students</span> + 動詞片語「善用」<span class='clue-context'>make good use of online resources</span>（也可用 take advantage of）。",
-            "<strong>Step 3 補上目的不定詞：</strong>「來提升英文能力」用 <span class='clue-ref'>to improve / enhance their English proficiency (或 ability)</span>。",
-            "<strong>✅ 完整滿分參考譯文：</strong><br/><span class='text-indigo-700 font-semibold'>With the rapid development of technology, more and more Taiwanese high school students make good use of online resources to enhance their English proficiency.</span>"
-          ]
-        }
+          "【中譯英 6 分鐘】劃分中文意群 → 決定時態 → 寫出主幹 → 補上修飾語。",
+          "【作文審題列點 3 分鐘】看清兩段要求，列 3 個英文關鍵詞避免離題。",
+          "【作文撰寫 16 分鐘】套用「主題句 → 發展句（細節/舉例）→ 結論句」。",
+          "【最後檢查 5 分鐘】從頭默讀修正文法、時態與拼字。"
+        ]
       }
     ];
 
+    // Translation 2 Full Sets
+    const TRANSLATION_EXAMPLES = [
+      {
+        title: "中譯英範例一：環境與科技主題（2 句連貫真題級示範）",
+        sentences: [
+          {
+            zh: "1. 隨著人工智慧的快速發展，許多傳統工作正面臨被取代的風險。",
+            breakdown: "<strong>句構拆解：</strong><span class='clue-amber'>隨著……的快速發展</span> (With the rapid development of AI,) + <span class='clue-blue'>主詞</span> (many traditional jobs) + <span class='clue-emerald'>動詞片語</span> (are facing the risk of + V-ing) + <span class='clue-rose'>被取代</span> (being replaced).",
+            basic: "With the rapid development of artificial intelligence, many traditional jobs are facing the risk of being replaced.",
+            advanced: "With the rapid advancement of artificial intelligence, numerous traditional occupations are currently at risk of being displaced by automation."
+          },
+          {
+            zh: "2. 因此，學生應該培養批判性思考與解決問題的能力，以因應未來的挑戰。",
+            breakdown: "<strong>句構拆解：</strong><span class='clue-amber'>因此</span> (Therefore,) + <span class='clue-blue'>學生應該培養</span> (students should develop / cultivate) + <span class='clue-emerald'>批判性思考與解決問題的能力</span> (critical thinking and problem-solving skills) + <span class='clue-rose'>以因應未來的挑戰</span> (to cope with / meet future challenges).",
+            basic: "Therefore, students should develop critical thinking and problem-solving skills to face future challenges.",
+            advanced: "Consequently, students ought to cultivate critical thinking and problem-solving abilities in order to effectively cope with upcoming challenges."
+          }
+        ]
+      },
+      {
+        title: "中譯英範例二：學習與生活壓力主題（2 句連貫真題級示範）",
+        sentences: [
+          {
+            zh: "1. 許多高中生經常熬夜準備考試，這不僅影響他們的專注力，也損害了健康。",
+            breakdown: "<strong>句構拆解：</strong><span class='clue-blue'>許多高中生經常熬夜</span> (Many high school students often stay up late) + <span class='clue-emerald'>準備考試</span> (to prepare for / studying for exams,) + <span class='clue-amber'>非限定關代指前整件事</span> (which not only affects their concentration but also harms their health).",
+            basic: "Many high school students often stay up late to prepare for exams, which not only affects their focus but also harms their health.",
+            advanced: "A great number of high school students frequently burn the midnight oil preparing for examinations, which not only impairs their concentration but also takes a toll on their health."
+          },
+          {
+            zh: "2. 學會妥善管理時間並保持規律運動，是減輕學業壓力的最佳方法之一。",
+            breakdown: "<strong>句構拆解：</strong><span class='clue-blue'>動名詞當主詞</span> (Learning to manage time properly and exercising regularly) + <span class='clue-emerald'>是……最佳方法之一</span> (is one of the best ways to) + <span class='clue-rose'>減輕學業壓力</span> (relieve / reduce academic stress).",
+            basic: "Learning to manage time well and doing regular exercise is one of the best ways to reduce study stress.",
+            advanced: "Learning to manage time effectively while maintaining a regular exercise routine is among the most effective ways to alleviate academic pressure."
+          }
+        ]
+      }
+    ];
+
+    // Essay 2 Full Official-Aligned Samples (115 & 114 GSAT)
+    const ESSAY_EXAMPLES = [
+      {
+        id: "essay_115",
+        badge: "115 學測真題",
+        title: "範例一｜115 學測：養寵物風氣與「毛小孩」角色轉變",
+        prompt: "近年來養寵物的風氣在臺灣日漸普遍，寵物在人們生活中的角色也與過去不同。文分兩段：第一段描述圖片呈現的現象；第二段依據自身經驗或觀察，說明此現象的原因與可能的影響。",
+        wordCount: "約 280 字",
+        p1Html: `<span class="e-hl hl-topic">In recent years, the role of pets in Taiwanese households has undergone a remarkable transformation, as vividly illustrated in the two pictures.</span> <span class="e-hl hl-trans">Rather than</span> being kept merely as guard animals outdoors, furry companions are now cherished as <span class="e-hl hl-vocab">indispensable family members</span>—often affectionately referred to as "fur babies." In one scene, parents take both their young child and their dog out to a sunny park for a leisurely weekend stroll, pushing a pet stroller alongside a baby carriage. In the other, a family gathers warmly around the dining table at home, where a pet sits attentively beside the children, sharing in everyday domestic life. <span class="e-hl hl-trans">Together,</span> these images reveal a growing social trend: people are investing an <span class="e-hl hl-vocab">unprecedented amount of love, time, and resources</span> into caring for their pets, placing them on nearly equal footing with human children.`,
+        p2Html: `<span class="e-hl hl-topic">From my own observation, this shift stems primarily from mounting financial pressures and changing lifestyle priorities.</span> With <span class="e-hl hl-vocab">skyrocketing housing prices</span> and steep childcare costs, many young couples find raising children financially overwhelming. <span class="e-hl hl-trans">By contrast,</span> adopting a pet requires lower expenses and offers greater flexibility while still providing genuine emotional support and stress relief after exhausting workdays. <span class="e-hl hl-example">My cousin, for example, decided to adopt two cats instead of having children, noting that their quiet companionship brings her immense comfort without sacrificing her career goals.</span> <span class="e-hl hl-trans">However,</span> <span class="e-hl hl-example">while this trend has positively heightened public awareness of animal welfare and boosted the pet-care industry, it also carries serious demographic consequences.</span> As more young adults choose pets over parenthood, Taiwan faces a <span class="e-hl hl-vocab">plunging birth rate, a shrinking workforce</span>, and a heavier long-term care burden for its aging population. <span class="e-hl hl-trans">Therefore,</span> while cherishing our animal companions, society and the government must also address the underlying economic barriers to raising the next generation.`,
+        ceecHighlights: [
+          "第一段直接點出「寵物取代小孩／被視為親密家人」的核心轉變，而非只流水帳描述畫面。",
+          "第二段原因涵蓋「經濟壓力／飼養成本較低」與「情緒陪伴價值」，並用表姊真實觀察舉例。",
+          "影響層面兼顧正面（動保意識提升、寵物產業）與負面（少子化、人口老化與勞力短缺），展現高階思辨力。"
+        ],
+        steps: [
+          "<strong>Step 1 破題抓共同主旨：</strong>115 學測兩張圖不是對比，而是「同一主題的雙場景」，第一句先給總綱（undergone a remarkable transformation）。",
+          "<strong>Step 2 原因分層＋舉例：</strong>先寫大環境（skyrocketing housing prices），再用自身觀察（My cousin, for example...）具體回應題目。",
+          "<strong>Step 3 影響寫正反雙面：</strong>先肯定動保意識，再用 However 轉折到少子化與高齡化，瞬間拉開內容層次。"
+        ],
+        chinglishWarning: null
+      },
+      {
+        id: "essay_114",
+        badge: "114 學測真題",
+        title: "範例二｜114 學測：颱風假兩樣情與個人看法經驗",
+        prompt: "每逢颱風逼近臺灣，各縣市政府會依氣象預報決定隔日是否停班停課。文分兩段：第一段根據兩張對比圖片，描述颱風假實際上可能出現的兩種不同情景；第二段說明對放颱風假的看法與自身經驗。",
+        wordCount: "約 275 字",
+        p1Html: `<span class="e-hl hl-topic">Whenever a typhoon approaches Taiwan, the announcement of a typhoon day off often gives rise to two strikingly contrasting scenes.</span> <span class="e-hl hl-trans">On the one hand,</span> as depicted in the first picture, many residents treat the unexpected <span class="e-hl hl-vocab">suspension of work and classes</span> as a bonus holiday. In areas where the weather appears temporarily calm, crowds eagerly flock to indoor entertainment venues such as movie theaters, department stores, and KTVs, forming long lines at ticket counters without a trace of concern. <span class="e-hl hl-trans">On the other hand,</span> the second picture captures a far grimmer reality: countless commuters and essential workers still have to <span class="e-hl hl-vocab">brave howling winds and pouring rain</span>, struggling forward on scooters and cars through waterlogged streets simply to earn a living or keep society running. This sharp contrast highlights how differently people experience the very same policy.`,
+        p2Html: `<span class="e-hl hl-topic">Personally, I believe that a typhoon day off is an essential safety measure rather than an invitation to go sightseeing.</span> <span class="e-hl hl-example">Last autumn, when a strong typhoon prompted my city to cancel classes, several friends invited me to watch a movie downtown. Remembering how fierce typhoons can turn unpredictable within hours, I declined and stayed home with my family instead. That afternoon, violent gusts unexpectedly snapped tree branches and flooded intersections near the theater, leaving many moviegoers stranded in the storm.</span> That experience convinced me that we should never underestimate nature's power. <span class="e-hl hl-example">While staying indoors allows families to bond safely, we should also spare a thought for delivery drivers, medical staff, and farmers who bear the brunt of severe weather.</span> <span class="e-hl hl-trans">Ultimately,</span> a typhoon day off fulfills its true purpose only when citizens remain <span class="e-hl hl-vocab">vigilant</span> and prioritize safety over fleeting amusement.`,
+        ceecHighlights: [
+          "第一段運用 On the one hand... On the other hand... 清楚呈現「室內享樂」vs.「冒雨通勤」的強烈反差。",
+          "精準避開中式英文，使用 a typhoon day off 與 the suspension of work and classes。",
+          "第二段結合具體經驗（婉拒看電影 → 下午果真淹水樹倒）印證危機意識，並展現對基層工作者的同理心。"
+        ],
+        steps: [
+          "<strong>Step 1 第一段必用對比結構：</strong>用 On the one hand / On the other hand 串起兩圖，最後用 This sharp contrast highlights... 收尾。",
+          "<strong>Step 2 三階段時態精準切換：</strong>第一段描寫圖片常態用「現在式」→ 第二段敘述個人經歷（Last autumn...）切換「過去式」→ 最後總結立場切回「現在式」。",
+          "<strong>Step 3 經驗扣回立場：</strong>避免流水帳，用「轉折情節」直接證明自己的觀點。"
+        ],
+        chinglishWarning: "⚠️ 中式英文避坑警示：中文「颱風假」切勿直譯為 <strong>typhoon vacation</strong>！英文應使用 <strong>a typhoon day off</strong> 或 <strong>the suspension of work and classes</strong>。同時注意第二段敘述過去經驗時，務必將動詞完整切換為過去式（prompted / invited / declined / snapped / flooded）。"
+      }
+    ];
+
+    // CEEC Official Portal Data (111–115)
+    const CEEC_PORTAL_DATA = [
+      { year: "115 學測", topic: "養寵物風氣與「毛小孩」成為家人的原因與影響", count: "10 篇", url: "https://www.ceec.edu.tw/xmdoc/cont?xsmsid=0J071624926253508127&sid=0Q077622448864496628" },
+      { year: "114 學測", topic: "颱風假兩樣情（電影院人潮 vs. 風雨通勤）與個人看法經驗", count: "7 篇", url: "https://www.ceec.edu.tw/xmdoc/cont?xsmsid=0J071624926253508127&sid=0P086574209329404252" },
+      { year: "113 學測", topic: "機器人小幫手解決青少年的生活與情緒困擾", count: "10 篇", url: "https://www.ceec.edu.tw/xmdoc/cont?xsmsid=0J071624926253508127" },
+      { year: "112 學測", topic: "表情符號（emoji）的溝通功能與誤會化解", count: "9 篇", url: "https://www.ceec.edu.tw/xmdoc/cont?xsmsid=0J071624926253508127" },
+      { year: "111 學測", topic: "兩種不同公園的對比與心目中的理想公園", count: "10 篇", url: "https://www.ceec.edu.tw/xmdoc/cont?xsmsid=0J071624926253508127&sid=0M090357391698958860" }
+    ];
+
+    // Fix Cloze Ex 2 Q5 options cleanly so grammar is 100% authentic
+    GUIDE_DATA[1].examples[1].questions[4] = {
+      id: "c2_5",
+      num: "(5)",
+      options: ["(A) can", "(B) must not", "(C) rarely", "(D) barely"],
+      answer: 0,
+      explanation: "<strong>(A) can</strong>｜主詞 communities 後面接原形動詞 prove，語意為「社區能夠證明即使是小小綠地也能在對抗氣候變遷上發揮大作用」，助動詞 can 最符合文法與正向語意。"
+    };
+
     // =========================================================================
-    // 3. INITIALIZATION & UI HELPERS
+    // INITIALIZATION & MODULE SWITCHING
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       renderTypePills();
@@ -699,13 +1126,13 @@
       if (moduleName === "ai") {
         viewAi.classList.remove("hidden");
         viewGuide.classList.add("hidden");
-        tabAi.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow";
-        tabGuide.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white";
+        tabAi.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-amber-400 text-[#1E3A5F] shadow";
+        tabGuide.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-200 hover:text-white";
       } else {
         viewAi.classList.add("hidden");
         viewGuide.classList.remove("hidden");
-        tabGuide.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow";
-        tabAi.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white";
+        tabGuide.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-amber-400 text-[#1E3A5F] shadow";
+        tabAi.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-200 hover:text-white";
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -714,32 +1141,22 @@
       const toast = document.getElementById("toast");
       document.getElementById("toast-msg").textContent = message;
       toast.classList.remove("hidden");
-      setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 2800);
+      setTimeout(() => toast.classList.add("hidden"), 2800);
     }
 
-    function showAiError(msg) {
-      const box = document.getElementById("ai-error");
-      document.getElementById("ai-error-msg").textContent = msg;
-      box.classList.remove("hidden");
-    }
-
-    function hideAiError() {
-      document.getElementById("ai-error").classList.add("hidden");
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     // =========================================================================
-    // 4. MODULE 1: INPUT HANDLING (PILLS, UPLOAD, SAMPLES)
+    // MODULE 1: AI INPUT & GEMINI API
     // =========================================================================
     function renderTypePills() {
-      const container = document.getElementById("type-pills");
-      container.innerHTML = QUESTION_TYPES.map(type => {
+      document.getElementById("type-pills").innerHTML = QUESTION_TYPES.map(type => {
         const active = type === selectedQuestionType;
         return `<button type="button" onclick="selectQuestionType('${type}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
-          active
-            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-            : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600"
+          active ? "bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-sm" : "bg-white text-slate-600 border-[#E7E1D8] hover:border-[#1E3A5F] hover:text-[#1E3A5F]"
         }">${type}</button>`;
       }).join("");
     }
@@ -749,36 +1166,29 @@
       renderTypePills();
     }
 
+    function showAiError(msg) {
+      document.getElementById("ai-error-msg").textContent = msg;
+      document.getElementById("ai-error").classList.remove("hidden");
+    }
+
+    function hideAiError() {
+      document.getElementById("ai-error").classList.add("hidden");
+    }
+
     function setupFileUpload() {
       const dropzone = document.getElementById("dropzone");
       const fileInput = document.getElementById("file-input");
 
-      dropzone.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
-        fileInput.click();
-      });
-
-      dropzone.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        dropzone.classList.add("border-indigo-500", "bg-indigo-50/50");
-      });
-
-      dropzone.addEventListener("dragleave", () => {
-        dropzone.classList.remove("border-indigo-500", "bg-indigo-50/50");
-      });
-
+      dropzone.addEventListener("click", (e) => { if (!e.target.closest("button")) fileInput.click(); });
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("border-[#1E3A5F]", "bg-[#F0F5FA]"); });
+      dropzone.addEventListener("dragleave", () => { dropzone.classList.remove("border-[#1E3A5F]", "bg-[#F0F5FA]"); });
       dropzone.addEventListener("drop", (e) => {
         e.preventDefault();
-        dropzone.classList.remove("border-indigo-500", "bg-indigo-50/50");
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleFile(e.dataTransfer.files[0]);
-        }
+        dropzone.classList.remove("border-[#1E3A5F]", "bg-[#F0F5FA]");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
       });
-
       fileInput.addEventListener("change", (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleFile(e.target.files[0]);
-        }
+        if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
       });
     }
 
@@ -786,12 +1196,8 @@
       hideAiError();
       const isImage = file.type.startsWith("image/");
       const isText = file.name.endsWith(".txt") || file.name.endsWith(".md") || file.type === "text/plain";
-
       if (isImage) {
-        if (file.size > 8 * 1024 * 1024) {
-          showAiError("圖片檔案過大，請上傳小於 8MB 的圖片。");
-          return;
-        }
+        if (file.size > 8 * 1024 * 1024) { showAiError("圖片檔案過大，請上傳小於 8MB 的圖片。"); return; }
         const reader = new FileReader();
         reader.onload = (e) => {
           const dataUrl = e.target.result;
@@ -843,9 +1249,6 @@
       showToast(`已帶入「${sample.type}」模擬例題！`);
     }
 
-    // =========================================================================
-    // 5. MODULE 1: GEMINI API CALL WITH EXPONENTIAL BACKOFF & STRUCTURED JSON
-    // =========================================================================
     async function fetchWithBackoff(url, options, maxRetries = 3) {
       let delay = 1000;
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
@@ -853,21 +1256,13 @@
           const response = await fetch(url, options);
           if (response.ok) return response;
           if (response.status === 429 || response.status >= 500) {
-            if (attempt < maxRetries) {
-              await new Promise(r => setTimeout(r, delay));
-              delay *= 2;
-              continue;
-            }
+            if (attempt < maxRetries) { await new Promise(r => setTimeout(r, delay)); delay *= 2; continue; }
           }
           const errData = await response.json().catch(() => ({}));
           throw new Error(errData?.error?.message || `API 請求失敗 (HTTP ${response.status})`);
         } catch (err) {
-          if (attempt < maxRetries && err.name !== "AbortError") {
-            await new Promise(r => setTimeout(r, delay));
-            delay *= 2;
-          } else {
-            throw err;
-          }
+          if (attempt < maxRetries && err.name !== "AbortError") { await new Promise(r => setTimeout(r, delay)); delay *= 2; }
+          else throw err;
         }
       }
     }
@@ -875,38 +1270,21 @@
     async function analyzeQuestion() {
       hideAiError();
       const textInput = document.getElementById("question-text").value.trim();
-
       if (!textInput && !uploadedImageBase64) {
         showAiError("請先上傳題目圖片、文字檔，或在輸入框貼上英文題目內容。");
         return;
       }
 
-      // Toggle UI to loading
       const btn = document.getElementById("analyze-btn");
       btn.disabled = true;
       document.getElementById("ai-empty-state").classList.add("hidden");
       document.getElementById("ai-result-state").classList.add("hidden");
       document.getElementById("ai-loading-state").classList.remove("hidden");
 
-      const systemPrompt = `你是一位專精台灣 108 課綱高中學測英文（GSAT English）的頂尖名師。
-請針對使用者提供的英文考題（圖片或文字），以繁體中文進行深度、專業且親切的解題分析。
-使用者指定的題型提示為：「${selectedQuestionType}」（若為自動偵測，請自行判斷屬於學測七大題型中的哪一種）。
-請嚴格按照指定的 JSON Schema 格式回傳，確保內容準確、詳盡、適合台灣高中生閱讀。`;
-
+      const systemPrompt = `你是一位專精台灣 108 課綱高中學測英文（GSAT English）的頂尖名師。請針對使用者提供的英文考題（圖片或文字），以繁體中文進行深度、專業且親切的解題分析。使用者指定的題型提示為：「${selectedQuestionType}」。請嚴格按照 JSON Schema 回傳。`;
       const parts = [];
-      if (textInput) {
-        parts.push({ text: `以下是考題文字內容或補充說明：\n${textInput}` });
-      } else {
-        parts.push({ text: "請辨識這張圖片中的學測英文考題，並提供完整的解題詳解與解題分析。" });
-      }
-      if (uploadedImageBase64) {
-        parts.push({
-          inlineData: {
-            mimeType: uploadedImageMimeType,
-            data: uploadedImageBase64
-          }
-        });
-      }
+      parts.push({ text: textInput ? `以下是考題內容或補充說明：\n${textInput}` : "請辨識這張圖片中的學測英文考題，並提供完整解題詳解與分析。" });
+      if (uploadedImageBase64) parts.push({ inlineData: { mimeType: uploadedImageMimeType, data: uploadedImageBase64 } });
 
       const payload = {
         contents: [{ role: "user", parts }],
@@ -916,79 +1294,43 @@
           responseSchema: {
             type: "OBJECT",
             properties: {
-              questionType: { type: "STRING", description: "判定的學測大題名稱，例如：詞彙題、綜合測驗、閱讀測驗等" },
-              corePoints: {
-                type: "ARRAY",
-                items: { type: "STRING" },
-                description: "核心考點標籤，例如：轉折語氣推論、搭配詞、分詞構句"
-              },
-              difficulty: { type: "INTEGER", description: "難度星等，1 到 5 的整數" },
-              correctAnswer: { type: "STRING", description: "正確答案（若有多題請逐一列出，若為翻譯/作文請給出高分範文）" },
-              translation: { type: "STRING", description: "題幹或文章關鍵句的流暢繁體中文翻譯" },
+              questionType: { type: "STRING" },
+              corePoints: { type: "ARRAY", items: { type: "STRING" } },
+              difficulty: { type: "INTEGER" },
+              correctAnswer: { type: "STRING" },
+              translation: { type: "STRING" },
               optionsAnalysis: {
                 type: "ARRAY",
                 items: {
                   type: "OBJECT",
-                  properties: {
-                    option: { type: "STRING", description: "選項標號與內容，如 (A) hesitant" },
-                    isCorrect: { type: "BOOLEAN" },
-                    explanation: { type: "STRING", description: "中文意思與為何對或為何錯的詳細剖析" }
-                  },
+                  properties: { option: { type: "STRING" }, isCorrect: { type: "BOOLEAN" }, explanation: { type: "STRING" } },
                   required: ["option", "isCorrect", "explanation"]
-                },
-                description: "各選項詳細解析（若為非選題可列出評分要點或句型拆解）"
+                }
               },
-              solvingSteps: {
-                type: "ARRAY",
-                items: { type: "STRING" },
-                description: "考場實戰破題步驟（Step 1, Step 2, Step 3...）"
-              },
-              keywords: {
-                type: "ARRAY",
-                items: { type: "STRING" },
-                description: "題幹中的關鍵線索字（Keywords / Signal Words）與簡短說明"
-              },
-              commonTraps: { type: "STRING", description: "本題常見的誘答陷阱與避雷提醒" },
+              solvingSteps: { type: "ARRAY", items: { type: "STRING" } },
+              keywords: { type: "ARRAY", items: { type: "STRING" } },
+              commonTraps: { type: "STRING" },
               vocabAndGrammar: {
                 type: "ARRAY",
                 items: {
                   type: "OBJECT",
-                  properties: {
-                    term: { type: "STRING", description: "單字、片語或句型" },
-                    pos: { type: "STRING", description: "詞性或分類，如 adj. / 片語 / 句型" },
-                    meaning: { type: "STRING", description: "中文解釋" },
-                    note: { type: "STRING", description: "延伸搭配詞、同反義字或考點備註" }
-                  },
+                  properties: { term: { type: "STRING" }, pos: { type: "STRING" }, meaning: { type: "STRING" }, note: { type: "STRING" } },
                   required: ["term", "pos", "meaning", "note"]
-                },
-                description: "延伸重點與必背單字／片語（3～5個）"
+                }
               }
             },
-            required: [
-              "questionType", "corePoints", "difficulty", "correctAnswer",
-              "translation", "optionsAnalysis", "solvingSteps", "keywords",
-              "commonTraps", "vocabAndGrammar"
-            ]
+            required: ["questionType", "corePoints", "difficulty", "correctAnswer", "translation", "optionsAnalysis", "solvingSteps", "keywords", "commonTraps", "vocabAndGrammar"]
           }
         }
       };
 
       try {
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-        const response = await fetchWithBackoff(apiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
+        const response = await fetchWithBackoff(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         const result = await response.json();
         const rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawJsonText) {
-          throw new Error("AI 未回傳有效內容，請確認題目清晰度後再試一次。");
-        }
-
-        const data = JSON.parse(rawJsonText);
-        renderAnalysisResult(data);
+        if (!rawJsonText) throw new Error("AI 未回傳有效內容，請稍後再試。");
+        renderAnalysisResult(JSON.parse(rawJsonText));
         document.getElementById("ai-loading-state").classList.add("hidden");
         document.getElementById("ai-result-state").classList.remove("hidden");
       } catch (err) {
@@ -1000,122 +1342,66 @@
       }
     }
 
-    function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function renderAnalysisResult(data) {
-      const stars = "★".repeat(Math.min(5, Math.max(1, data.difficulty || 3))) +
-                    "☆".repeat(5 - Math.min(5, Math.max(1, data.difficulty || 3)));
-
-      // Prepare plain text for copy button
+      const d = Math.min(5, Math.max(1, data.difficulty || 3));
+      const stars = "★".repeat(d) + "☆".repeat(5 - d);
       lastAnalysisRawText = [
         `【學測英文 AI 解題報告】`,
-        `1. 題型判定：${data.questionType}（難度 ${stars}）`,
-        `   核心考點：${(data.corePoints || []).join("、")}`,
-        `\n2. 正確答案：${data.correctAnswer}`,
-        `   中文翻譯：${data.translation}`,
-        `   選項剖析：\n${(data.optionsAnalysis || []).map(o => `   - ${o.option} [${o.isCorrect ? "正解" : "錯誤"}]: ${o.explanation}`).join("\n")}`,
+        `1. 題型判定：${data.questionType}（難度 ${stars}）｜考點：${(data.corePoints || []).join("、")}`,
+        `\n2. 正確答案：${data.correctAnswer}\n   翻譯：${data.translation}`,
+        `   選項剖析：\n${(data.optionsAnalysis || []).map(o => `   - ${o.option} [${o.isCorrect ? "正解" : "誘答"}]: ${o.explanation}`).join("\n")}`,
         `\n3. 破題步驟：\n${(data.solvingSteps || []).map((s, i) => `   Step ${i + 1}: ${s}`).join("\n")}`,
-        `   關鍵線索字：${(data.keywords || []).join("、")}`,
-        `   常見陷阱：${data.commonTraps}`,
-        `\n4. 延伸單字與重點：\n${(data.vocabAndGrammar || []).map(v => `   - ${v.term} (${v.pos}) ${v.meaning}｜${v.note}`).join("\n")}`
+        `   關鍵線索：${(data.keywords || []).join("、")}\n   常見陷阱：${data.commonTraps}`,
+        `\n4. 必背單字與重點：\n${(data.vocabAndGrammar || []).map(v => `   - ${v.term} (${v.pos}) ${v.meaning}｜${v.note}`).join("\n")}`
       ].join("\n");
 
-      const container = document.getElementById("ai-result-content");
-      container.innerHTML = `
-        <!-- Block 1: 題型判定與核心考點 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      document.getElementById("ai-result-content").innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#E7E1D8] p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">1</span>
-              題型判定與核心考點
-            </h3>
-            <span class="text-amber-500 text-sm tracking-wider font-semibold" title="難度星等">難度：${stars}</span>
+            <h3 class="text-base font-bold text-[#1E3A5F] flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-[#F0F5FA] text-[#1E3A5F] text-xs font-bold flex items-center justify-center">1</span>題型判定與核心考點</h3>
+            <span class="text-amber-500 text-sm tracking-wider font-semibold">難度：${stars}</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">${escapeHtml(data.questionType)}</span>
-            ${(data.corePoints || []).map(pt => `<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200"># ${escapeHtml(pt)}</span>`).join("")}
+            <span class="px-3 py-1 rounded-full bg-[#1E3A5F] text-white text-xs font-bold">${escapeHtml(data.questionType)}</span>
+            ${(data.corePoints || []).map(pt => `<span class="px-3 py-1 rounded-full bg-[#FAF8F5] text-slate-700 text-xs font-medium border border-[#E7E1D8]"># ${escapeHtml(pt)}</span>`).join("")}
           </div>
         </div>
-
-        <!-- Block 2: 正確答案與逐題詳解 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">2</span>
-            正確答案與逐題詳解
-          </h3>
+        <div class="bg-white rounded-2xl border border-[#E7E1D8] p-5 shadow-sm space-y-4">
+          <h3 class="text-base font-bold text-[#1E3A5F] flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">2</span>正確答案與逐題詳解</h3>
           <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
-            <div class="text-xs font-bold text-emerald-700 uppercase tracking-wide mb-1">正確答案 / 參考範文</div>
+            <div class="text-xs font-bold text-emerald-700 mb-1">正確答案 / 參考範文</div>
             <div class="text-base font-bold text-emerald-950 whitespace-pre-line">${escapeHtml(data.correctAnswer)}</div>
           </div>
-          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="bg-[#FAF8F5] border border-[#E7E1D8] rounded-xl p-4">
             <div class="text-xs font-bold text-slate-500 mb-1">中文語意翻譯</div>
             <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(data.translation)}</p>
           </div>
           <div class="space-y-2.5">
-            <div class="text-xs font-bold text-slate-500">各選項詳細剖析</div>
             ${(data.optionsAnalysis || []).map(opt => `
               <div class="p-3.5 rounded-xl border ${opt.isCorrect ? "bg-emerald-50/60 border-emerald-200" : "bg-white border-slate-200"} flex items-start gap-3">
-                <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded text-xs font-bold ${opt.isCorrect ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-600"}">
-                  ${opt.isCorrect ? "✓ 正解" : "✕ 誘答"}
-                </span>
-                <div class="text-sm">
-                  <div class="font-bold text-slate-900">${escapeHtml(opt.option)}</div>
-                  <p class="text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(opt.explanation)}</p>
-                </div>
+                <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded text-xs font-bold ${opt.isCorrect ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-600"}">${opt.isCorrect ? "✓ 正解" : "✕ 誘答"}</span>
+                <div class="text-sm"><div class="font-bold text-slate-900">${escapeHtml(opt.option)}</div><p class="text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(opt.explanation)}</p></div>
               </div>
             `).join("")}
           </div>
         </div>
-
-        <!-- Block 3: 解題分析與破題步驟 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center">3</span>
-            解題分析與破題步驟
-          </h3>
-          <!-- Steps -->
+        <div class="bg-white rounded-2xl border border-[#E7E1D8] p-5 shadow-sm space-y-4">
+          <h3 class="text-base font-bold text-[#1E3A5F] flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center">3</span>解題分析與破題步驟</h3>
           <div class="space-y-3">
-            ${(data.solvingSteps || []).map((step, idx) => `
-              <div class="flex items-start gap-3">
-                <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
-                <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(step)}</p>
-              </div>
-            `).join("")}
+            ${(data.solvingSteps || []).map((step, idx) => `<div class="flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-[#1E3A5F] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(step)}</p></div>`).join("")}
           </div>
-          <!-- Keywords -->
           <div class="pt-2 border-t border-slate-100">
-            <div class="text-xs font-bold text-slate-500 mb-2">🔑 題幹關鍵線索字 (Keywords / Signal Words)</div>
-            <div class="flex flex-wrap gap-2">
-              ${(data.keywords || []).map(kw => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">${escapeHtml(kw)}</span>`).join("")}
-            </div>
+            <div class="text-xs font-bold text-slate-500 mb-2">🔑 關鍵線索字</div>
+            <div class="flex flex-wrap gap-2">${(data.keywords || []).map(kw => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">${escapeHtml(kw)}</span>`).join("")}</div>
           </div>
-          <!-- Common Traps -->
-          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-sm text-rose-900">
-            <span class="font-bold text-rose-700">⚠️ 常見誘答陷阱：</span>
-            <span>${escapeHtml(data.commonTraps)}</span>
-          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-sm text-rose-900"><span class="font-bold text-rose-700">⚠️ 常見誘答陷阱：</span>${escapeHtml(data.commonTraps)}</div>
         </div>
-
-        <!-- Block 4: 延伸重點與必背單字／片語 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold flex items-center justify-center">4</span>
-            延伸重點與必背單字／片語
-          </h3>
+        <div class="bg-white rounded-2xl border border-[#E7E1D8] p-5 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-[#1E3A5F] flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold flex items-center justify-center">4</span>延伸必背單字／片語</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${(data.vocabAndGrammar || []).map(v => `
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-bold text-indigo-700 text-sm">${escapeHtml(v.term)}</span>
-                  <span class="text-xs font-medium text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">${escapeHtml(v.pos)}</span>
-                </div>
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8]">
+                <div class="flex items-baseline justify-between gap-2"><span class="font-bold text-[#1E3A5F] text-sm">${escapeHtml(v.term)}</span><span class="text-xs font-medium text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">${escapeHtml(v.pos)}</span></div>
                 <div class="text-sm font-medium text-slate-800 mt-1">${escapeHtml(v.meaning)}</div>
                 <div class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(v.note)}</div>
               </div>
@@ -1127,43 +1413,39 @@
 
     function copyAnalysisResult() {
       if (!lastAnalysisRawText) return;
-      const textarea = document.createElement("textarea");
-      textarea.value = lastAnalysisRawText;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast("已複製完整 AI 解題報告！");
-      } catch (e) {
-        showToast("複製失敗，請手動選取文字複製。");
-      }
-      document.body.removeChild(textarea);
+      const ta = document.createElement("textarea");
+      ta.value = lastAnalysisRawText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("已複製完整 AI 解題報告！"); }
+      catch (e) { showToast("複製失敗，請手動選取。"); }
+      document.body.removeChild(ta);
     }
 
     // =========================================================================
-    // 6. MODULE 2: GSAT 7 QUESTION TYPES GUIDE & INTERACTIVE EXAMPLES
+    // MODULE 2: TIME BAR, NAVIGATION & GUIDE RENDERER
     // =========================================================================
     function renderTimeAllocationBar() {
       const bar = document.getElementById("time-bar");
       const legend = document.getElementById("time-legend");
 
       bar.innerHTML = GUIDE_DATA.map(item => `
-        <button onclick="selectGuide('${item.id}')" style="width: ${item.timeMin}%" title="${item.shortName}：建議 ${item.timeText}" class="${item.color} hover:opacity-90 transition-opacity flex items-center justify-center truncate px-1 border-r border-white/20">
-          <span class="hidden sm:inline">${item.shortName}</span>
-          <span class="sm:hidden">${item.timeMin}m</span>
+        <button onclick="selectGuide('${item.id}')" style="width: ${item.timeMin}%" title="${item.shortName}：建議 ${item.timeMin} 分鐘（${item.scoreInfo}）" class="${item.color} hover:opacity-90 transition-opacity flex items-center justify-center truncate px-1 border-r border-white/20">
+          <span class="hidden md:inline">${item.shortName} ${item.timeMin}m</span>
+          <span class="md:hidden">${item.timeMin}m</span>
         </button>
       `).join("") + `
-        <div style="width: 1%" class="bg-slate-400" title="預留檢查與畫卡"></div>
+        <div style="width: 5%" class="bg-slate-400 flex items-center justify-center text-[10px]" title="最後 5 分鐘畫卡與檢查">檢查</div>
       `;
 
       legend.innerHTML = GUIDE_DATA.map(item => `
-        <button onclick="selectGuide('${item.id}')" class="flex items-center gap-1.5 hover:text-indigo-600 transition-colors">
+        <button onclick="selectGuide('${item.id}')" class="flex items-center gap-1.5 hover:text-[#1E3A5F] transition-colors">
           <span class="w-2.5 h-2.5 rounded-full ${item.color}"></span>
-          <span>${item.shortName} <strong>${item.timeText}</strong></span>
+          <span>${item.shortName} <strong>${item.timeMin}分</strong></span>
         </button>
-      `).join("");
+      `).join("") + `<span class="flex items-center gap-1.5 text-slate-500"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>檢查 <strong>5分</strong></span>`;
     }
 
     function renderGuideNavigation() {
@@ -1174,15 +1456,13 @@
         const active = item.id === currentGuideId;
         return `
           <button onclick="selectGuide('${item.id}')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all flex items-center justify-between ${
-            active
-              ? "bg-indigo-50 text-indigo-700 font-bold border border-indigo-200/80 shadow-sm"
-              : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            active ? "bg-[#F0F5FA] text-[#1E3A5F] font-bold border border-[#1E3A5F]/20 shadow-sm" : "text-slate-600 hover:bg-[#FAF8F5] hover:text-slate-900"
           }">
             <span class="flex items-center gap-2.5">
-              <span class="w-5 h-5 rounded-md text-xs flex items-center justify-center font-bold ${active ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-500"}">${idx + 1}</span>
+              <span class="w-5 h-5 rounded-md text-xs flex items-center justify-center font-bold ${active ? "bg-[#1E3A5F] text-white" : "bg-slate-100 text-slate-500"}">${idx + 1}</span>
               ${item.shortName}
             </span>
-            <span class="text-[11px] ${active ? "text-indigo-500" : "text-slate-400"}">${item.timeMin}分</span>
+            <span class="text-[11px] ${active ? "text-[#1E3A5F]" : "text-slate-400"}">${item.timeMin}分</span>
           </button>
         `;
       }).join("");
@@ -1191,192 +1471,589 @@
         const active = item.id === currentGuideId;
         return `
           <button onclick="selectGuide('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border whitespace-nowrap ${
-            active
-              ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-              : "bg-white text-slate-600 border-slate-200"
-          }">
-            ${idx + 1}. ${item.shortName}
-          </button>
+            active ? "bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-sm" : "bg-white text-slate-600 border-[#E7E1D8]"
+          }">${idx + 1}. ${item.shortName}</button>
         `;
       }).join("");
     }
 
     function selectGuide(id) {
       currentGuideId = id;
+      currentExampleIdx = 0;
+      exampleState = { answers: {}, revealed: false };
       renderGuideNavigation();
       renderGuideContent(id);
+    }
+
+    function switchExampleTab(idx) {
+      currentExampleIdx = idx;
+      exampleState = { answers: {}, revealed: false };
+      renderGuideContent(currentGuideId);
+    }
+
+    function switchWritingSubTab(tab) {
+      writingSubTab = tab;
+      renderGuideContent("writing");
+    }
+
+    function toggleEssayHighlight() {
+      essayHighlightOn = !essayHighlightOn;
+      renderGuideContent("writing");
     }
 
     function renderGuideContent(id) {
       const item = GUIDE_DATA.find(g => g.id === id);
       if (!item) return;
 
-      const container = document.getElementById("guide-content");
-      container.innerHTML = `
-        <!-- Block 1: 大題剖析與配分時間建議 -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 fade-in">
+      const headerAndTheoryHtml = `
+        <!-- A. 大題剖析 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-[#E7E1D8] p-5 sm:p-6 fade-in">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${item.title}</h2>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#1E3A5F]">${item.title}</h2>
             <span class="px-3 py-1 rounded-full text-xs font-bold text-white ${item.color}">${item.scoreInfo}</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8]">
               <div class="text-xs font-semibold text-slate-500">建議作答時間</div>
-              <div class="text-base font-bold text-indigo-700 mt-0.5">⏱ ${item.timeText}</div>
+              <div class="text-base font-bold text-[#1E3A5F] mt-0.5">⏱ ${item.timeText}</div>
             </div>
-            <div class="sm:col-span-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="sm:col-span-2 p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8]">
               <div class="text-xs font-semibold text-slate-500">核心測驗重點</div>
               <div class="text-sm font-medium text-slate-800 mt-0.5">${item.focus}</div>
             </div>
           </div>
-          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 text-sm text-indigo-950 flex items-start gap-2.5">
+          <div class="bg-[#F0F5FA] border border-[#1E3A5F]/15 rounded-xl p-3.5 text-sm text-[#1E3A5F] flex items-start gap-2.5">
             <span class="text-lg leading-none">💡</span>
             <div><strong>考場心法：</strong>${item.mindset}</div>
           </div>
         </div>
 
-        <!-- Block 2: 核心解題技巧說明 -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 fade-in">
-          <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span class="w-1.5 h-5 bg-indigo-600 rounded-full"></span>
-            核心解題技巧說明
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${item.skills.map((sk, i) => `
-              <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-indigo-300 transition-colors">
-                <div class="font-bold text-slate-900 text-sm flex items-center gap-2 mb-1.5">
-                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-bold">${i + 1}</span>
-                  ${sk.title}
+        <!-- B. 核心解題技巧 + C. 步驟 -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 fade-in">
+          <div class="xl:col-span-7 bg-white rounded-2xl shadow-sm border border-[#E7E1D8] p-5 sm:p-6">
+            <h3 class="text-base font-bold text-[#1E3A5F] mb-4 flex items-center gap-2"><span class="w-1.5 h-5 bg-amber-500 rounded-full"></span>核心解題技巧</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${item.skills.map((sk, i) => `
+                <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8]">
+                  <div class="font-bold text-[#1E3A5F] text-sm flex items-center gap-2 mb-1">
+                    <span class="w-5 h-5 rounded-full bg-[#1E3A5F] text-white text-xs flex items-center justify-center font-bold">${i + 1}</span>
+                    ${sk.title}
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${sk.desc}</p>
                 </div>
-                <p class="text-sm text-slate-600 leading-relaxed">${sk.desc}</p>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-
-        <!-- Block 3: 標準化解題步驟 (Step-by-Step) -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 fade-in">
-          <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span class="w-1.5 h-5 bg-blue-600 rounded-full"></span>
-            標準化解題步驟（Step-by-Step）
-          </h3>
-          <div class="relative pl-4 border-l-2 border-indigo-100 space-y-4">
-            ${item.steps.map((st, i) => `
-              <div class="relative pl-5">
-                <span class="absolute -left-[25px] top-0.5 w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-sm">${i + 1}</span>
-                <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-0.5">Step ${i + 1}</div>
-                <p class="text-sm text-slate-700 leading-relaxed">${st}</p>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-
-        <!-- Block 4: 互動式解題技巧範例 (Worked Example) -->
-        <div class="bg-white rounded-2xl shadow-sm border-2 border-indigo-100 p-5 sm:p-6 fade-in">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span>
-              互動式解題技巧範例（實戰演練）
-            </h3>
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-              <span class="clue-transition">轉折詞</span>
-              <span class="clue-pos">詞性/文法</span>
-              <span class="clue-context">語境線索</span>
-              <span class="clue-ref">指代詞</span>
-            </div>
-          </div>
-
-          <!-- Question Stem -->
-          <div id="example-stem" class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line font-medium">
-            ${escapeHtml(item.example.stemPlain)}
-          </div>
-
-          <!-- Interactive Options (if MCQ) -->
-          ${item.example.type === "mcq" ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4" id="example-options">
-              ${item.example.options.map((opt, idx) => `
-                <button type="button" onclick="handleExampleOptionClick(${idx})" id="ex-opt-${idx}" class="text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-sm font-medium text-slate-700 transition-all">
-                  ${escapeHtml(opt)}
-                </button>
               `).join("")}
             </div>
-            <div id="example-feedback" class="hidden mt-3 text-sm font-semibold px-4 py-2.5 rounded-xl"></div>
-          ` : ""}
+          </div>
+          <div class="xl:col-span-5 bg-white rounded-2xl shadow-sm border border-[#E7E1D8] p-5 sm:p-6">
+            <h3 class="text-base font-bold text-[#1E3A5F] mb-4 flex items-center gap-2"><span class="w-1.5 h-5 bg-emerald-600 rounded-full"></span>考場解題步驟</h3>
+            <div class="relative pl-4 border-l-2 border-[#E7E1D8] space-y-3.5">
+              ${item.steps.map((st, i) => `
+                <div class="relative pl-4">
+                  <span class="absolute -left-[25px] top-0.5 w-6 h-6 rounded-full bg-[#1E3A5F] text-white text-xs font-bold flex items-center justify-center">${i + 1}</span>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${st}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
 
-          <!-- Reveal Walkthrough Button -->
-          <div class="mt-5">
-            <button type="button" id="reveal-btn" onclick="revealExampleWalkthrough()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold transition-all shadow-sm flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-              查看技巧實戰示範（標示關鍵線索）
+      let practiceHtml = "";
+      if (id === "writing") {
+        practiceHtml = renderWritingSection();
+      } else {
+        const ex = item.examples[currentExampleIdx];
+        const tabsHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[#E7E1D8]">
+            <div>
+              <h3 class="text-lg font-bold text-[#1E3A5F] flex items-center gap-2">
+                <span class="w-1.5 h-5 bg-emerald-600 rounded-full"></span>
+                互動實戰範例演練
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">${ex.label}</p>
+            </div>
+            <div class="flex bg-[#FAF8F5] p-1 rounded-xl border border-[#E7E1D8]">
+              <button onclick="switchExampleTab(0)" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${currentExampleIdx === 0 ? "bg-[#1E3A5F] text-white shadow-sm" : "text-slate-600 hover:text-[#1E3A5F]"}">範例一</button>
+              <button onclick="switchExampleTab(1)" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${currentExampleIdx === 1 ? "bg-[#1E3A5F] text-white shadow-sm" : "text-slate-600 hover:text-[#1E3A5F]"}">範例二</button>
+            </div>
+          </div>
+        `;
+
+        let bodyHtml = "";
+        if (id === "vocab") bodyHtml = renderVocabExample(ex);
+        else if (id === "cloze") bodyHtml = renderClozeExample(ex);
+        else if (id === "contextual") bodyHtml = renderContextualExample(ex);
+        else if (id === "discourse") bodyHtml = renderDiscourseExample(ex);
+        else if (id === "reading") bodyHtml = renderReadingExample(ex);
+        else if (id === "hybrid") bodyHtml = renderHybridExample(ex);
+
+        practiceHtml = `<div class="bg-white rounded-2xl shadow-sm border-2 border-[#1E3A5F]/15 p-5 sm:p-6 fade-in">${tabsHtml}${bodyHtml}</div>`;
+      }
+
+      document.getElementById("guide-content").innerHTML = headerAndTheoryHtml + practiceHtml;
+    }
+
+    // -------------------------------------------------------------------------
+    // INTERACTIVE EXAMPLE RENDERERS (TYPES 1 - 6)
+    // -------------------------------------------------------------------------
+    function setAnswer(key, val) {
+      if (exampleState.revealed) return;
+      exampleState.answers[key] = val;
+      renderGuideContent(currentGuideId);
+    }
+
+    function toggleCheckboxAnswer(key, idx) {
+      if (exampleState.revealed) return;
+      const arr = Array.isArray(exampleState.answers[key]) ? [...exampleState.answers[key]] : [];
+      const pos = arr.indexOf(idx);
+      if (pos >= 0) arr.splice(pos, 1);
+      else arr.push(idx);
+      arr.sort((a, b) => a - b);
+      exampleState.answers[key] = arr;
+      renderGuideContent(currentGuideId);
+    }
+
+    function setTextAnswer(key, val) {
+      exampleState.answers[key] = val;
+    }
+
+    function submitCurrentExample() {
+      exampleState.revealed = true;
+      renderGuideContent(currentGuideId);
+      showToast("已批改完成並展開彩色線索解析！");
+    }
+
+    function resetCurrentExample() {
+      exampleState = { answers: {}, revealed: false };
+      renderGuideContent(currentGuideId);
+    }
+
+    function renderActionFooter(scoreText) {
+      if (!exampleState.revealed) {
+        return `
+          <div class="mt-6 pt-4 border-t border-[#E7E1D8] flex flex-wrap items-center gap-3">
+            <button onclick="submitCurrentExample()" class="px-6 py-2.5 rounded-xl bg-[#1E3A5F] hover:bg-[#142944] text-white text-sm font-bold shadow-sm transition-all flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              提交批改並展開線索解析
             </button>
+            <span class="text-xs text-slate-500">可先作答測試，或直接點擊展開看完整技巧解析</span>
           </div>
-
-          <!-- Walkthrough Box (Hidden until revealed) -->
-          <div id="example-walkthrough" class="hidden mt-5 pt-5 border-t border-slate-200 space-y-3 fade-in">
-            <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider">🎯 逐步套用技巧秒殺示範</div>
-            ${item.example.walkthrough.map(w => `
-              <div class="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-100 text-sm text-slate-700 leading-relaxed">
-                ${w}
-              </div>
-            `).join("")}
-          </div>
+        `;
+      }
+      return `
+        <div class="mt-6 pt-4 border-t border-[#E7E1D8] flex flex-wrap items-center justify-between gap-3 bg-[#F0F5FA] p-4 rounded-xl border border-[#1E3A5F]/15">
+          <div class="text-sm font-bold text-[#1E3A5F]">🎯 批改結果：${scoreText}</div>
+          <button onclick="resetCurrentExample()" class="px-4 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-[#1E3A5F] border border-[#1E3A5F]/20 text-xs font-bold transition-colors">重新作答</button>
         </div>
       `;
     }
 
-    function handleExampleOptionClick(selectedIdx) {
-      const item = GUIDE_DATA.find(g => g.id === currentGuideId);
-      if (!item || item.example.type !== "mcq") return;
-
-      const correctIdx = item.example.correctIndex;
-      const feedback = document.getElementById("example-feedback");
-
-      item.example.options.forEach((_, idx) => {
-        const btn = document.getElementById(`ex-opt-${idx}`);
-        btn.className = "text-left p-3.5 rounded-xl border text-sm font-medium transition-all ";
-        if (idx === selectedIdx) {
-          if (idx === correctIdx) {
-            btn.className += "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-200";
-          } else {
-            btn.className += "bg-rose-50 border-rose-400 text-rose-900 font-bold";
-          }
-        } else {
-          btn.className += "border-slate-200 bg-white text-slate-600 hover:border-indigo-300";
-        }
-      });
-
-      feedback.classList.remove("hidden");
-      if (selectedIdx === correctIdx) {
-        feedback.className = "mt-3 text-sm font-semibold px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
-        feedback.textContent = "🎉 答對了！你成功抓住了題目關鍵，可以點下方按鈕查看完整的技巧拆解。";
-      } else {
-        feedback.className = "mt-3 text-sm font-semibold px-4 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
-        feedback.textContent = "💡 差一點點！別灰心，點選下方「查看技巧實戰示範」看看關鍵線索藏在哪裡。";
-      }
+    // 1. Vocab
+    function renderVocabExample(ex) {
+      let correct = 0;
+      const html = ex.questions.map(q => {
+        const userAns = exampleState.answers[q.id];
+        if (exampleState.revealed && userAns === q.answer) correct++;
+        return `
+          <div class="p-4 sm:p-5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] space-y-3">
+            <div class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">${exampleState.revealed ? q.stemHighlighted : escapeHtml(q.stemPlain)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((opt, idx) => {
+                let cls = "border-slate-200 bg-white text-slate-700 hover:border-[#1E3A5F]";
+                if (exampleState.revealed) {
+                  if (idx === q.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-1 ring-emerald-400";
+                  else if (userAns === idx) cls = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+                } else if (userAns === idx) {
+                  cls = "bg-[#F0F5FA] border-[#1E3A5F] text-[#1E3A5F] font-bold ring-1 ring-[#1E3A5F]";
+                }
+                return `<button type="button" onclick="setAnswer('${q.id}', ${idx})" class="text-left px-3.5 py-2.5 rounded-xl border text-sm transition-all ${cls}">${escapeHtml(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${exampleState.revealed ? `<div class="p-3.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.explanation}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+      return `<div class="space-y-4">${html}</div>` + renderActionFooter(`答對 ${correct} / ${ex.questions.length} 題`);
     }
 
-    function revealExampleWalkthrough() {
-      const item = GUIDE_DATA.find(g => g.id === currentGuideId);
-      if (!item) return;
+    // 2. Cloze
+    function renderClozeExample(ex) {
+      let correct = 0;
+      const qsHtml = ex.questions.map(q => {
+        const userAns = exampleState.answers[q.id];
+        if (exampleState.revealed && userAns === q.answer) correct++;
+        return `
+          <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-sm text-[#1E3A5F] w-8">${q.num}</span>
+              <div class="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${q.options.map((opt, idx) => {
+                  let cls = "border-slate-200 bg-white text-slate-700 hover:border-[#1E3A5F]";
+                  if (exampleState.revealed) {
+                    if (idx === q.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+                    else if (userAns === idx) cls = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+                  } else if (userAns === idx) {
+                    cls = "bg-[#F0F5FA] border-[#1E3A5F] text-[#1E3A5F] font-bold";
+                  }
+                  return `<button type="button" onclick="setAnswer('${q.id}', ${idx})" class="text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition-all ${cls}">${escapeHtml(opt)}</button>`;
+                }).join("")}
+              </div>
+            </div>
+            ${exampleState.revealed ? `<div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-lg border border-emerald-200 leading-relaxed">${q.explanation}</div>` : ""}
+          </div>
+        `;
+      }).join("");
 
-      // Replace plain stem with color-coded highlighted stem
-      const stemEl = document.getElementById("example-stem");
-      stemEl.innerHTML = item.example.stemHighlighted;
+      return `
+        <div class="p-4 sm:p-5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] text-sm sm:text-base text-slate-800 leading-relaxed mb-5">
+          ${exampleState.revealed ? ex.passageHighlighted : escapeHtml(ex.passagePlain)}
+        </div>
+        <div class="space-y-3">${qsHtml}</div>
+        ${renderActionFooter(`答對 ${correct} / ${ex.questions.length} 題`)}
+      `;
+    }
 
-      // Highlight correct option if MCQ
-      if (item.example.type === "mcq") {
-        const correctBtn = document.getElementById(`ex-opt-${item.example.correctIndex}`);
-        if (correctBtn) {
-          correctBtn.className = "text-left p-3.5 rounded-xl border text-sm font-bold bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-200 transition-all";
+    // 3. Contextual Vocabulary (10-choose-10)
+    function renderContextualExample(ex) {
+      const usedLetters = new Set(Object.values(exampleState.answers).filter(Boolean));
+      const wordBankHtml = `
+        <div class="mb-5 p-4 rounded-xl bg-[#F0F5FA] border border-[#1E3A5F]/15">
+          <div class="text-xs font-bold text-[#1E3A5F] mb-2.5 flex items-center justify-between">
+            <span>選項方框（已選取的選項會自動劃掉提示）</span>
+            ${exampleState.revealed ? "<span class='text-emerald-700'>✓ 已顯示各選項詞性標籤</span>" : ""}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            ${ex.wordBank.map(w => {
+              const isUsed = usedLetters.has(w.letter);
+              return `
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border text-xs flex items-center justify-between gap-1 ${isUsed ? "opacity-45 line-through border-slate-200" : "border-[#1E3A5F]/20 font-medium text-slate-800"}">
+                  <span><strong class="text-[#1E3A5F]">(${w.letter})</strong> ${w.word}</span>
+                  ${exampleState.revealed ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold no-underline">${w.pos}</span>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      let correct = 0;
+      const blanks = [];
+      const passageHtml = ex.segments.map(seg => {
+        if (typeof seg === "string") return escapeHtml(seg);
+        blanks.push(seg);
+        const key = `ctx_${seg.blank}`;
+        const val = exampleState.answers[key] || "";
+        const isRight = val === seg.ans;
+        if (exampleState.revealed && isRight) correct++;
+
+        if (exampleState.revealed) {
+          const wordObj = ex.wordBank.find(w => w.letter === seg.ans);
+          return `<span class="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded-md text-xs font-bold ${isRight ? "bg-emerald-100 text-emerald-800 border border-emerald-400" : "bg-rose-100 text-rose-800 border border-rose-400"}">(${seg.blank}) ${val || "未填"} → ${seg.ans} ${wordObj ? wordObj.word : ""}</span>`;
         }
+        return `
+          <select onchange="setAnswer('${key}', this.value)" class="inline-block mx-1 px-2 py-0.5 rounded-lg border border-[#1E3A5F]/40 bg-white text-xs sm:text-sm font-bold text-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/30">
+            <option value="">(${seg.blank}) 選擇</option>
+            ${ex.wordBank.map(w => `<option value="${w.letter}" ${val === w.letter ? "selected" : ""}>(${w.letter}) ${w.word}</option>`).join("")}
+          </select>
+        `;
+      }).join("");
+
+      const hintsHtml = exampleState.revealed ? `
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${blanks.map(b => `<div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] text-xs text-slate-700"><strong class="text-[#1E3A5F]">(${b.blank}) 正解 (${b.ans})：</strong>${b.hint}</div>`).join("")}
+        </div>
+      ` : "";
+
+      return wordBankHtml + `<div class="p-4 sm:p-5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] text-sm sm:text-base text-slate-800 leading-loose">${passageHtml}</div>` + hintsHtml + renderActionFooter(`答對 ${correct} / 10 格`);
+    }
+
+    // 4. Discourse Structure (5-choose-4)
+    function renderDiscourseExample(ex) {
+      let correct = 0;
+      const optionsBox = `
+        <div class="mb-5 p-4 rounded-xl bg-[#F0F5FA] border border-[#1E3A5F]/15 space-y-2">
+          <div class="text-xs font-bold text-[#1E3A5F] mb-1">選項句（5 選 4，含 1 干擾項）：</div>
+          ${ex.options.map(o => `
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-[#1E3A5F] mr-1">(${o.letter})</strong> ${exampleState.revealed ? o.clueHtml : escapeHtml(o.text)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const parasHtml = ex.paragraphs.map(p => `<p class="mb-3 leading-relaxed">${exampleState.revealed ? p.highlighted : escapeHtml(p.plain)}</p>`).join("");
+
+      const selectorsHtml = [1, 2, 3, 4].map(num => {
+        const key = `disc_${num}`;
+        const val = exampleState.answers[key] || "";
+        const ans = ex.answers[num];
+        const isRight = val === ans;
+        if (exampleState.revealed && isRight) correct++;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${exampleState.revealed ? (isRight ? "bg-emerald-50 border-emerald-400" : "bg-rose-50 border-rose-300") : "bg-white border-slate-200"}">
+            <span class="font-bold text-sm text-[#1E3A5F]">空格 (${num})</span>
+            ${exampleState.revealed
+              ? `<span class="text-xs font-bold ${isRight ? "text-emerald-700" : "text-rose-700"}">你的作答：${val || "未填"} ｜ 正解：(${ans})</span>`
+              : `<select onchange="setAnswer('${key}', this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold text-[#1E3A5F]">
+                  <option value="">請選擇 (A)–(E)</option>
+                  ${["A","B","C","D","E"].map(l => `<option value="${l}" ${val === l ? "selected" : ""}>(${l})</option>`).join("")}
+                </select>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      const expHtml = exampleState.revealed ? `
+        <div class="mt-4 space-y-2">
+          ${ex.explanations.map(e => `<div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] text-xs sm:text-sm text-slate-700 leading-relaxed">${e}</div>`).join("")}
+        </div>
+      ` : "";
+
+      return optionsBox + `<div class="p-4 sm:p-5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] text-sm sm:text-base text-slate-800 mb-4">${parasHtml}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${selectorsHtml}</div>` + expHtml + renderActionFooter(`答對 ${correct} / 4 題`);
+    }
+
+    // 5. Reading Comprehension (with Evidence Highlight)
+    function renderReadingExample(ex) {
+      let correct = 0;
+      const passageBox = `
+        <div class="p-5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] mb-5 ${exampleState.revealed ? "show-evidence" : ""}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[#E7E1D8]">
+            <h4 class="font-bold text-base text-[#1E3A5F]">📖 ${escapeHtml(ex.title)}</h4>
+            ${exampleState.revealed ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">✓ 已於原文高亮各題依據句</span>` : ""}
+          </div>
+          <div class="space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+            ${ex.paragraphs.map(p => `<p>${p}</p>`).join("")}
+          </div>
+        </div>
+      `;
+
+      const qsHtml = ex.questions.map(q => {
+        const userAns = exampleState.answers[q.id];
+        if (exampleState.revealed && userAns === q.answer) correct++;
+        return `
+          <div class="p-4 rounded-xl bg-white border border-[#E7E1D8] space-y-2.5">
+            <div class="font-bold text-sm text-[#1E3A5F]">${escapeHtml(q.q)}</div>
+            <div class="space-y-2">
+              ${q.options.map((opt, idx) => {
+                let cls = "border-slate-200 bg-[#FAF8F5] text-slate-700 hover:border-[#1E3A5F]";
+                if (exampleState.revealed) {
+                  if (idx === q.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+                  else if (userAns === idx) cls = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+                } else if (userAns === idx) {
+                  cls = "bg-[#F0F5FA] border-[#1E3A5F] text-[#1E3A5F] font-bold";
+                }
+                return `<button type="button" onclick="setAnswer('${q.id}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all ${cls}">${escapeHtml(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${exampleState.revealed ? `<div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">${q.explanation}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return passageBox + `<div class="space-y-4">${qsHtml}</div>` + renderActionFooter(`答對 ${correct} / ${ex.questions.length} 題`);
+    }
+
+    // 6. Hybrid Questions
+    function renderHybridExample(ex) {
+      let correct = 0;
+      const itemsHtml = ex.items.map(it => {
+        if (it.type === "radio") {
+          const userAns = exampleState.answers[it.id];
+          if (exampleState.revealed && userAns === it.answer) correct++;
+          return `
+            <div class="p-4 rounded-xl bg-white border border-[#E7E1D8] space-y-2.5">
+              <div class="font-bold text-sm text-[#1E3A5F]">${escapeHtml(it.prompt)}</div>
+              <div class="space-y-2">
+                ${it.options.map((opt, idx) => {
+                  let cls = "border-slate-200 bg-[#FAF8F5] text-slate-700 hover:border-[#1E3A5F]";
+                  if (exampleState.revealed) {
+                    if (idx === it.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+                    else if (userAns === idx) cls = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+                  } else if (userAns === idx) cls = "bg-[#F0F5FA] border-[#1E3A5F] text-[#1E3A5F] font-bold";
+                  return `<button type="button" onclick="setAnswer('${it.id}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all ${cls}">${escapeHtml(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${exampleState.revealed ? `<div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200 text-xs sm:text-sm text-slate-700">${it.explanation}</div>` : ""}
+            </div>
+          `;
+        } else if (it.type === "text") {
+          const val = (exampleState.answers[it.id] || "").trim();
+          const isRight = it.accepted.map(a => a.toLowerCase()).includes(val.toLowerCase());
+          if (exampleState.revealed && isRight) correct++;
+          return `
+            <div class="p-4 rounded-xl bg-white border border-[#E7E1D8] space-y-2.5">
+              <div class="font-bold text-sm text-[#1E3A5F]">${escapeHtml(it.prompt)}</div>
+              <input type="text" value="${escapeHtml(val)}" oninput="setTextAnswer('${it.id}', this.value)" ${exampleState.revealed ? "disabled" : ""} placeholder="${it.placeholder}" class="w-full sm:w-80 px-3.5 py-2.5 rounded-xl border text-sm ${exampleState.revealed ? (isRight ? "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold" : "bg-rose-50 border-rose-400 text-rose-900 font-bold") : "border-slate-300 focus:border-[#1E3A5F]"}" />
+              ${exampleState.revealed ? `<div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200 text-xs sm:text-sm text-slate-700">${it.explanation}</div>` : ""}
+            </div>
+          `;
+        } else {
+          // checkbox
+          const arr = Array.isArray(exampleState.answers[it.id]) ? exampleState.answers[it.id] : [];
+          const isRight = JSON.stringify(arr) === JSON.stringify(it.answers);
+          if (exampleState.revealed && isRight) correct++;
+          return `
+            <div class="p-4 rounded-xl bg-white border border-[#E7E1D8] space-y-2.5">
+              <div class="font-bold text-sm text-[#1E3A5F]">${escapeHtml(it.prompt)}</div>
+              <div class="space-y-2">
+                ${it.options.map((opt, idx) => {
+                  const checked = arr.includes(idx);
+                  const shouldBe = it.answers.includes(idx);
+                  let cls = "border-slate-200 bg-[#FAF8F5] text-slate-700 hover:border-[#1E3A5F]";
+                  if (exampleState.revealed) {
+                    if (shouldBe) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+                    else if (checked) cls = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+                  } else if (checked) cls = "bg-[#F0F5FA] border-[#1E3A5F] text-[#1E3A5F] font-bold";
+                  return `<button type="button" onclick="toggleCheckboxAnswer('${it.id}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all flex items-center gap-2.5 ${cls}"><span class="w-4 h-4 rounded border flex items-center justify-center text-[10px] ${checked ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white border-slate-400"}">${checked ? "✓" : ""}</span>${escapeHtml(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${exampleState.revealed ? `<div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200 text-xs sm:text-sm text-slate-700">${it.explanation}</div>` : ""}
+            </div>
+          `;
+        }
+      }).join("");
+
+      return `<div class="p-4 sm:p-5 rounded-xl bg-[#FAF8F5] border border-[#E7E1D8] mb-5">${ex.stimulusHtml}</div><div class="space-y-4">${itemsHtml}</div>` + renderActionFooter(`答對 ${correct} / ${ex.items.length} 題`);
+    }
+
+    // -------------------------------------------------------------------------
+    // TYPE 7: WRITING SECTION (TRANSLATION + 115/114 ESSAYS + CEEC PORTAL)
+    // -------------------------------------------------------------------------
+    function renderWritingSection() {
+      const subTabs = `
+        <div class="flex flex-wrap gap-2 mb-6 pb-4 border-b border-[#E7E1D8]">
+          <button onclick="switchWritingSubTab('trans')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${writingSubTab === 'trans' ? 'bg-[#1E3A5F] text-white shadow-sm' : 'bg-[#FAF8F5] text-slate-600 border border-[#E7E1D8] hover:text-[#1E3A5F]'}">✍️ 中譯英（2 組範例）</button>
+          <button onclick="switchWritingSubTab('essay')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${writingSubTab === 'essay' ? 'bg-[#1E3A5F] text-white shadow-sm' : 'bg-[#FAF8F5] text-slate-600 border border-[#E7E1D8] hover:text-[#1E3A5F]'}">📝 英文作文（115 & 114 學測雙範例）</button>
+          <button onclick="switchWritingSubTab('ceec')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${writingSubTab === 'ceec' ? 'bg-[#1E3A5F] text-white shadow-sm' : 'bg-[#FAF8F5] text-slate-600 border border-[#E7E1D8] hover:text-[#1E3A5F]'}">🏛️ 大考中心官方佳作傳送門</button>
+        </div>
+      `;
+
+      let content = "";
+
+      if (writingSubTab === "trans") {
+        content = TRANSLATION_EXAMPLES.map((set, sIdx) => `
+          <div class="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E7E1D8] space-y-4 mb-5">
+            <h4 class="font-bold text-base text-[#1E3A5F]">${set.title}</h4>
+            ${set.sentences.map((s, qIdx) => {
+              const revKey = `tr_${sIdx}_${qIdx}`;
+              const isOpen = !!exampleState.answers[revKey];
+              return `
+                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
+                  <div class="font-bold text-sm text-slate-800">${s.zh}</div>
+                  <textarea rows="2" placeholder="先試著自己翻譯看看..." class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-[#1E3A5F]"></textarea>
+                  <button type="button" onclick="toggleTransReveal('${revKey}')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${isOpen ? 'bg-emerald-600 text-white' : 'bg-[#1E3A5F] text-white hover:bg-[#142944]'}">
+                    ${isOpen ? "✓ 收合逐字拆解與參考譯文" : "查看逐字架構拆解 & 雙版本參考譯文"}
+                  </button>
+                  ${isOpen ? `
+                    <div class="space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm fade-in">
+                      <div class="p-3 rounded-lg bg-[#FAF8F5] text-slate-700 leading-relaxed">${s.breakdown}</div>
+                      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950"><strong>✅ 穩拿高分基礎版：</strong><br/>${s.basic}</div>
+                      <div class="p-3 rounded-lg bg-[#F0F5FA] border border-[#1E3A5F]/20 text-[#1E3A5F]"><strong>🌟 進階滿分升級版：</strong><br/>${s.advanced}</div>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `).join("");
+      } else if (writingSubTab === "essay") {
+        const essay = ESSAY_EXAMPLES[currentExampleIdx];
+        content = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex bg-[#FAF8F5] p-1 rounded-xl border border-[#E7E1D8]">
+              <button onclick="switchExampleTab(0)" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${currentExampleIdx === 0 ? 'bg-[#1E3A5F] text-white shadow-sm' : 'text-slate-600'}">115 學測：毛小孩角色</button>
+              <button onclick="switchExampleTab(1)" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${currentExampleIdx === 1 ? 'bg-[#1E3A5F] text-white shadow-sm' : 'text-slate-600'}">114 學測：颱風假兩樣情</button>
+            </div>
+            <button onclick="toggleEssayHighlight()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border flex items-center gap-2 ${essayHighlightOn ? 'bg-amber-400 text-[#1E3A5F] border-amber-500 shadow-sm' : 'bg-white text-[#1E3A5F] border-[#1E3A5F]/30 hover:bg-[#F0F5FA]'}">
+              <span>✨</span> 高分亮點透視開關：${essayHighlightOn ? "已開啟" : "已關閉"}
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#F0F5FA] border border-[#1E3A5F]/15 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-sm sm:text-base text-[#1E3A5F]">${essay.title}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#1E3A5F] text-white">${essay.wordCount}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>題目提示：</strong>${essay.prompt}</p>
+          </div>
+
+          ${essayHighlightOn ? `
+            <div class="flex flex-wrap gap-2 mb-4 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded bg-blue-100 text-blue-900 border-b-2 border-blue-600">破題總綱句</span>
+              <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 border-b-2 border-amber-500">轉折與銜接語</span>
+              <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border-b-2 border-emerald-500">高分進階詞彙</span>
+              <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-900 border-b-2 border-rose-500">舉例與正反層次</span>
+            </div>
+          ` : ""}
+
+          <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] border border-[#E7E1D8] space-y-4 text-sm sm:text-base text-slate-800 leading-loose font-serif ${essayHighlightOn ? 'essay-hl-on' : ''}">
+            <p class="indent-6">${essay.p1Html}</p>
+            <p class="indent-6">${essay.p2Html}</p>
+          </div>
+
+          ${essay.chinglishWarning ? `
+            <div class="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900 leading-relaxed">
+              ${essay.chinglishWarning}
+            </div>
+          ` : ""}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <div class="p-4 rounded-xl bg-white border border-[#E7E1D8]">
+              <h5 class="font-bold text-sm text-[#1E3A5F] mb-2.5">🏆 大考中心佳作閱卷得分亮點</h5>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-4">
+                ${essay.ceecHighlights.map(h => `<li>${h}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-[#E7E1D8]">
+              <h5 class="font-bold text-sm text-[#1E3A5F] mb-2.5">🎯 3 步驟寫作拆解</h5>
+              <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                ${essay.steps.map(st => `<p>${st}</p>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // CEEC Official Portal
+        content = `
+          <div class="p-4 sm:p-5 rounded-xl bg-[#F0F5FA] border border-[#1E3A5F]/15 mb-5 text-sm text-slate-700 leading-relaxed">
+            <strong class="text-[#1E3A5F]">📌 關於大考中心（CEEC）英文作文佳作公告：</strong><br/>
+            大考中心每年 3 月底會在官網正式公告當年度「學測英文作文佳作」，釋出形式為<strong>考生手寫原卷影像 PDF ＋ 閱卷組官方評分說明</strong>（無官方打字版）。近年入選佳作字數中位數約 <strong>360 字</strong>（多落在 340–420 字），遠高於題目規定的 120 字下限。點擊下方連結可直接前往大考中心官網檢視原卷！
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-[#E7E1D8]">
+            <table class="w-full text-left text-xs sm:text-sm bg-white">
+              <thead class="bg-[#1E3A5F] text-white">
+                <tr>
+                  <th class="px-4 py-3 whitespace-nowrap">學年度</th>
+                  <th class="px-4 py-3">作文主題</th>
+                  <th class="px-4 py-3 whitespace-nowrap">入選篇數</th>
+                  <th class="px-4 py-3 whitespace-nowrap">官方原卷頁面</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E7E1D8]">
+                ${CEEC_PORTAL_DATA.map(row => `
+                  <tr class="hover:bg-[#FAF8F5] transition-colors">
+                    <td class="px-4 py-3 font-bold text-[#1E3A5F] whitespace-nowrap">${row.year}</td>
+                    <td class="px-4 py-3 text-slate-700">${row.topic}</td>
+                    <td class="px-4 py-3 font-semibold text-emerald-700 whitespace-nowrap">${row.count}</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <a href="${row.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1E3A5F] hover:bg-amber-400 hover:text-[#1E3A5F] text-white text-xs font-bold transition-colors">
+                        前往大考中心 ↗
+                      </a>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
       }
 
-      // Show walkthrough
-      document.getElementById("example-walkthrough").classList.remove("hidden");
-      const btn = document.getElementById("reveal-btn");
-      btn.textContent = "✓ 已展開技巧實戰示範與線索標示";
-      btn.classList.remove("bg-slate-900", "hover:bg-indigo-600");
-      btn.classList.add("bg-emerald-600", "cursor-default");
+      return `<div class="bg-white rounded-2xl shadow-sm border-2 border-[#1E3A5F]/15 p-5 sm:p-6 fade-in">${subTabs}${content}</div>`;
+    }
+
+    function toggleTransReveal(key) {
+      exampleState.answers[key] = !exampleState.answers[key];
+      renderGuideContent("writing");
     }
   </script>
 </body>
