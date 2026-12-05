@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測英文攻略站 GSAT English Master</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            warm: {
+              50: '#fafaf9',
+              100: '#f5f5f4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Highlight clues in worked examples */
+    .clue-transition {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+      border-bottom: 2px solid #eab308;
+    }
+    .clue-pos {
+      background-color: #dbeafe;
+      color: #1e40af;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+      border-bottom: 2px solid #3b82f6;
+    }
+    .clue-context {
+      background-color: #dcfce7;
+      color: #166534;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+      border-bottom: 2px solid #22c55e;
+    }
+    .clue-ref {
+      background-color: #f3e8ff;
+      color: #6b21a8;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+      border-bottom: 2px solid #a855f7;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
+              學測英文攻略站 <span class="text-indigo-400 font-semibold text-sm sm:text-base ml-1">GSAT English Master</span>
+            </h1>
+            <p class="text-xs text-slate-400">108 課綱新型學測・AI 智慧解析 × 七大題型滿分心法</p>
+          </div>
+        </div>
+
+        <!-- Module Switcher -->
+        <nav class="flex bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 self-start sm:self-auto w-full sm:w-auto">
+          <button id="tab-ai" onclick="switchModule('ai')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            AI 題目解題分析
+          </button>
+          <button id="tab-guide" onclick="switchModule('guide')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            七大題型技巧庫
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ========================================== -->
+    <!-- MODULE 1: AI QUESTION UPLOAD & ANALYSIS    -->
+    <!-- ========================================== -->
+    <section id="view-ai" class="fade-in">
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-2 h-7 bg-indigo-600 rounded-full inline-block"></span>
+          AI 題目上傳與智慧解題分析
+        </h2>
+        <p class="text-slate-600 text-sm mt-1">上傳考卷照片、文字檔，或直接貼上題目，AI 將以學測命題邏輯生成詳解、破題步驟與必背單字。</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Input Panel -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+          
+          <!-- Step 1: Question Type Selector -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-2">1. 選擇題型（選填，預設自動偵測）</label>
+            <div id="type-pills" class="flex flex-wrap gap-2">
+              <!-- Generated by JS -->
+            </div>
+          </div>
+
+          <!-- Step 2: File Upload Dropzone -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-2">2. 上傳題目照片或文字檔</label>
+            <div id="dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/30 rounded-xl p-5 text-center transition-all cursor-pointer">
+              <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,.txt,.md" class="hidden" />
+              <div id="dropzone-placeholder" class="space-y-2">
+                <div class="w-11 h-11 rounded-full bg-indigo-100 text-indigo-600 mx-auto flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                </div>
+                <p class="text-sm font-medium text-slate-700">點擊或拖曳檔案至此上傳</p>
+                <p class="text-xs text-slate-500">支援圖片 (JPG, PNG, WEBP) 或文字檔 (.txt, .md)</p>
+              </div>
+
+              <!-- Image Preview Container -->
+              <div id="image-preview-box" class="hidden relative">
+                <img id="image-preview" src="" alt="題目預覽" class="max-h-56 mx-auto rounded-lg shadow-sm border border-slate-200 object-contain" />
+                <button type="button" onclick="clearImage(event)" class="absolute top-2 right-2 bg-slate-900/80 hover:bg-red-600 text-white text-xs px-2.5 py-1.5 rounded-lg shadow transition-colors flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  移除圖片
+                </button>
+                <p id="image-filename" class="text-xs text-slate-500 mt-2 truncate"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Textarea & Quick Samples -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="question-text" class="text-sm font-semibold text-slate-800">3. 貼上題目文字（或補充說明）</label>
+              <button type="button" onclick="clearAllInputs()" class="text-xs text-slate-500 hover:text-red-600 transition-colors">清空全部</button>
+            </div>
+            <textarea id="question-text" rows="6" placeholder="在此貼上英文考題、選項或文章段落...&#10;（若已上傳考題照片，此欄可留白或輸入想特別詢問的題號）" class="w-full rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-3.5 text-sm text-slate-800 placeholder-slate-400 transition-all resize-y"></textarea>
+
+            <!-- Quick Sample Buttons -->
+            <div class="mt-3">
+              <p class="text-xs font-medium text-slate-500 mb-2">手邊沒題目？點選快速帶入學測模擬例題測試：</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="loadSample('vocab')" class="text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors font-medium">
+                  📝 詞彙題範例
+                </button>
+                <button type="button" onclick="loadSample('cloze')" class="text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors font-medium">
+                  🧩 綜合測驗範例
+                </button>
+                <button type="button" onclick="loadSample('reading')" class="text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors font-medium">
+                  📖 閱讀測驗範例
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error Banner -->
+          <div id="ai-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl p-3.5 flex items-start gap-2.5">
+            <svg class="w-5 h-5 shrink-0 mt-0.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="ai-error-msg"></span>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="analyze-btn" onclick="analyzeQuestion()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            開始 AI 解題分析
+          </button>
+        </div>
+
+        <!-- Right Column: Output Panel -->
+        <div class="lg:col-span-7">
+          <!-- Empty State -->
+          <div id="ai-empty-state" class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 mx-auto flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">等待題目輸入</h3>
+            <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
+              請在左側上傳考題圖片、文字檔，或點選「快速帶入模擬例題」。AI 將為你產生結構化的<strong>題型判定、逐項詳解、考場破題步驟與必背單字</strong>。
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7 text-left">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="text-indigo-600 font-bold text-xs mb-1">01 題型考點</div>
+                <div class="text-xs text-slate-600">精準判定大題與難度星等</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="text-indigo-600 font-bold text-xs mb-1">02 逐題詳解</div>
+                <div class="text-xs text-slate-600">翻譯與各選項對錯剖析</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="text-indigo-600 font-bold text-xs mb-1">03 破題步驟</div>
+                <div class="text-xs text-slate-600">標出關鍵字與誘答陷阱</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="text-indigo-600 font-bold text-xs mb-1">04 延伸單字</div>
+                <div class="text-xs text-slate-600">整理高頻字彙與搭配詞</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div id="ai-loading-state" class="hidden bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-sm">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-indigo-50 mb-4">
+              <svg class="animate-spin h-7 w-7 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">AI 正在深度剖析考題中...</h3>
+            <p class="text-sm text-slate-500 mt-1.5">正在辨識題幹關鍵線索、檢核文法語意並整理學測高頻單字，請稍候幾秒</p>
+            <div class="mt-6 max-w-md mx-auto space-y-3">
+              <div class="h-3 bg-slate-100 rounded-full animate-pulse w-3/4 mx-auto"></div>
+              <div class="h-3 bg-slate-100 rounded-full animate-pulse w-full"></div>
+              <div class="h-3 bg-slate-100 rounded-full animate-pulse w-5/6 mx-auto"></div>
+            </div>
+          </div>
+
+          <!-- Result State -->
+          <div id="ai-result-state" class="hidden space-y-5 fade-in">
+            <!-- Top Action Bar -->
+            <div class="flex items-center justify-between bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="font-semibold text-sm">AI 解題報告已生成</span>
+              </div>
+              <button onclick="copyAnalysisResult()" class="text-xs bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white px-3.5 py-1.5 rounded-lg border border-slate-700 transition-colors flex items-center gap-1.5 font-medium">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                複製完整解析
+              </button>
+            </div>
+
+            <!-- Dynamic Result Content -->
+            <div id="ai-result-content" class="space-y-5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MODULE 2: GSAT 7 QUESTION TYPES GUIDE      -->
+    <!-- ========================================== -->
+    <section id="view-guide" class="hidden fade-in">
+      
+      <!-- 100-Minute Exam Time Allocation Dashboard -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              學測英文 100 分鐘黃金配時表（點擊色塊可快速跳轉大題）
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">總分 100 分（選擇題 62 分 + 混合題 10 分 + 非選 28 分），建議預留 5 分鐘畫卡與檢查。</p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 self-start sm:self-auto">
+            108 課綱新型學測標準
+          </span>
+        </div>
+
+        <!-- Visual Segmented Bar -->
+        <div class="w-full h-9 rounded-xl overflow-hidden flex shadow-inner bg-slate-100 text-[11px] font-bold text-white" id="time-bar">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 text-xs text-slate-600" id="time-legend">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Mobile Horizontal Tabs -->
+      <div class="lg:hidden mb-5 overflow-x-auto pb-2 -mx-4 px-4">
+        <div id="guide-mobile-tabs" class="flex gap-2 w-max">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Desktop Sidebar + Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Sidebar (Desktop) -->
+        <aside class="hidden lg:block lg:col-span-3 sticky top-24 bg-white rounded-2xl shadow-sm border border-slate-200 p-3 space-y-1">
+          <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">學測七大題型目錄</div>
+          <div id="guide-sidebar" class="space-y-1">
+            <!-- Rendered by JS -->
+          </div>
+        </aside>
+
+        <!-- Right Main Guide Content -->
+        <div class="lg:col-span-9 space-y-6" id="guide-content">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 學測英文攻略站 GSAT English Master・專為台灣高中生打造的 AI 備考助手</p>
+      <p>祝各位考生 15 級分滿級分上榜！</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT LOGIC & DATA                    -->
+  <!-- ========================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    const apiKey = ""; // Canvas runtime automatically provides the API key
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    const QUESTION_TYPES = [
+      "自動偵測",
+      "詞彙題",
+      "綜合測驗",
+      "文意選填",
+      "篇章結構",
+      "閱讀測驗",
+      "混合題",
+      "中譯英／英文作文"
+    ];
+
+    let selectedQuestionType = "自動偵測";
+    let uploadedImageBase64 = null;
+    let uploadedImageMimeType = null;
+    let lastAnalysisRawText = "";
+    let currentGuideId = "vocab";
+
+    // Quick sample questions for Module 1
+    const SAMPLES = {
+      vocab: {
+        type: "詞彙題",
+        text: `1. Despite the heavy rain and strong winds, the rescue team remained ______ in their efforts to locate the missing hikers in the mountains.\n(A) hesitant\n(B) persistent\n(C) reluctant\n(D) temporary`
+      },
+      cloze: {
+        type: "綜合測驗",
+        text: `Urban vertical farming has gained popularity in recent years as a sustainable solution to food shortages. By growing crops in stacked layers indoors, these farms use up to 95% less water than traditional agriculture. __(1)__, because they are located inside cities, food does not need to be transported over long distances, which significantly reduces carbon emissions.\n\n1. (A) However  (B) Otherwise  (C) Furthermore  (D) Nevertheless`
+      },
+      reading: {
+        type: "閱讀測驗",
+        text: `Sleep deprivation does more than just make you feel tired the next day; it fundamentally impairs the brain's ability to consolidate memories. During deep sleep, the hippocampus—a region crucial for learning—replays the day's events and transfers short-term memories to the neocortex for long-term storage. Without adequate rest, this transfer process is disrupted, leading to a marked decline in academic performance and decision-making skills.\n\nQuestion: According to the passage, what is the primary role of the hippocampus during deep sleep?\n(A) To increase the feeling of physical fatigue.\n(B) To prevent the neocortex from storing new information.\n(C) To help convert short-term memories into long-term ones.\n(D) To improve decision-making skills without requiring rest.`
+      }
+    };
+
+    // =========================================================================
+    // 2. GSAT 7 QUESTION TYPES KNOWLEDGE BASE (108 課綱)
+    // =========================================================================
+    const GUIDE_DATA = [
+      {
+        id: "vocab",
+        shortName: "詞彙題",
+        title: "第一大題：詞彙題 (Vocabulary)",
+        color: "bg-indigo-600",
+        timeMin: 7,
+        timeText: "6–8 分鐘",
+        scoreInfo: "10 題・共 10 分（每題 1 分）",
+        focus: "測驗 4500–6000 單字量、語境線索推論、詞性與搭配詞 (Collocations)。",
+        mindset: "詞彙題是全卷暖身題，目標「快、狠、準」。切忌只背單字中文，必須透過前後句的因果或轉折關係鎖定語意！",
+        skills: [
+          { title: "語境線索推論法", desc: "找出句中的解釋性子句、舉例 (such as) 或因果詞 (because, so)，空格的答案往往就是前面某段描述的「同義濃縮」。" },
+          { title: "轉折語氣反推法", desc: "看到 although, despite, yet, however 等轉折詞，代表前後語氣相反（正向 ↔ 負向），可直接刪去同向選項。" },
+          { title: "搭配詞 (Collocation) 秒殺", desc: "注意空格前後的介系詞或固定動詞搭配（例如：be reluctant to, have an impact on, take measures to）。" },
+          { title: "字根字首拆解法", desc: "遇到不熟的單字，利用字首（如 un-/in- 否定、re- 重複、pre- 之前）與字尾判斷正負向與詞性。" }
+        ],
+        steps: [
+          "快速掃描四個選項，確認詞性（通常四個選項詞性相同）。",
+          "回到題幹尋找「關鍵信號字」（轉折詞、因果詞、時間對比）。",
+          "用自己的中文語意填入空格，判斷需要「正面、負面或中性」的字義。",
+          "將四個選項逐一代入，刪去語意不合或搭配詞錯誤的誘答項，鎖定正解。"
+        ],
+        example: {
+          type: "mcq",
+          stemPlain: "Although the new policy was initially met with fierce opposition from local residents, the mayor managed to ______ their concerns by holding a series of transparent public hearings.",
+          stemHighlighted: "<span class='clue-transition'>Although</span> the new policy was initially met with <span class='clue-context'>fierce opposition</span> from local residents, the mayor managed to ______ <span class='clue-context'>their concerns</span> by holding a series of <span class='clue-context'>transparent public hearings</span>.",
+          options: [
+            "(A) aggravate",
+            "(B) alleviate",
+            "(C) allocate",
+            "(D) applaud"
+          ],
+          correctIndex: 1,
+          walkthrough: [
+            "<strong>Step 1 抓轉折語氣：</strong>句首出現 <span class='clue-transition'>Although</span>（雖然），前半句是負面的 <span class='clue-context'>fierce opposition</span>（強烈反對），後半句市長舉辦了「公開透明的公聽會」，因此空格應為「減輕、緩和」擔憂。",
+            "<strong>Step 2 檢視搭配詞：</strong>空格後接 <span class='clue-context'>their concerns</span>（他們的擔憂），英文常用 alleviate / ease concerns（緩解擔憂）。",
+            "<strong>Step 3 選項刪去法：</strong>(A) aggravate 惡化（語意相反）；(B) alleviate 緩和、減輕（正解）；(C) allocate 分配（搭配資源/預算，不搭擔憂）；(D) applaud 鼓掌讚揚（語意不合）。"
+          ]
+        }
+      },
+      {
+        id: "cloze",
+        shortName: "綜合測驗",
+        title: "第二大題：綜合測驗 / 克漏字 (Cloze Test)",
+        color: "bg-blue-600",
+        timeMin: 11,
+        timeText: "10–12 分鐘",
+        scoreInfo: "2 篇共 10 題・共 10 分（每題 1 分）",
+        focus: "測驗文章連貫性、轉折詞、片語、文法句構（關代、分詞構句、時態）與語境字彙。",
+        mindset: "克漏字不是「單句填空」，而是「微型閱讀」。千萬不要只看空格那一句，至少要看前一句與後一句的邏輯關係！",
+        skills: [
+          { title: "轉折詞邏輯判別", desc: "每篇必考 1–2 題轉折詞！判斷前後句是「順接 (Furthermore)」、「轉折 (However)」、「因果 (Therefore)」還是「舉例 (For instance)」。" },
+          { title: "文法結構分析法", desc: "遇到關代 (which/where/what)、分詞 (V-ing/p.p.) 或動詞時態題，先找「主詞與動詞」，判斷句子是否已有主要動詞、主動或被動。" },
+          { title: "固定片語與慣用語", desc: "學測常考高頻片語（如 result in, make up for, in addition to, when it comes to），平時須整理介系詞搭配。" }
+        ],
+        steps: [
+          "先花 15 秒速讀第一句（主題句），掌握文章大意與時態基準。",
+          "逐格作答時，先看該題四個選項：判斷這題考「單字、片語、轉折詞還是文法」。",
+          "若考文法，聚焦該句結構（主詞、動詞、連接詞）；若考轉折或單字，必讀前後句語意。",
+          "選完後將答案代回整句默念一次，確認語氣與文法流暢無礙。"
+        ],
+        example: {
+          type: "mcq",
+          stemPlain: "Many people believe that drinking coffee late at night is the sole cause of insomnia. ______, recent studies suggest that exposure to blue light from smartphones before bed plays an even bigger role in disrupting our sleep cycle.",
+          stemHighlighted: "<span class='clue-context'>Many people believe</span> that drinking coffee late at night is the sole cause of insomnia. ______, <span class='clue-context'>recent studies suggest</span> that exposure to blue light from smartphones before bed plays an <span class='clue-pos'>even bigger role</span> in disrupting our sleep cycle.",
+          options: [
+            "(A) Consequently",
+            "(B) Similarly",
+            "(C) Nevertheless",
+            "(D) For example"
+          ],
+          correctIndex: 2,
+          walkthrough: [
+            "<strong>Step 1 辨識題型：</strong>四個選項皆為副詞轉折詞，此題考「前後句邏輯關係」。",
+            "<strong>Step 2 比對前後語意：</strong>前句說「<span class='clue-context'>許多人認為</span>喝咖啡是失眠唯一原因」，後句說「<span class='clue-context'>近期研究指出</span>手機藍光扮演<span class='clue-pos'>更重要的角色</span>」。兩者呈現「大眾迷思 vs. 科學事實」的對比轉折。",
+            "<strong>Step 3 鎖定正解：</strong>(A) 因此（因果）；(B) 同樣地（類比）；(C) 然而（轉折，正解）；(D) 例如（舉例）。"
+          ]
+        }
+      },
+      {
+        id: "contextual",
+        shortName: "文意選填",
+        title: "第三大題：文意選填 (Contextual Vocabulary)",
+        color: "bg-cyan-600",
+        timeMin: 11,
+        timeText: "10–12 分鐘",
+        scoreInfo: "1 篇 10 格（10 選 10）・共 10 分",
+        focus: "測驗詞性判斷能力、句子結構分析以及長篇語境推論。本大題最容易拿滿分，也最怕「錯一格連環錯」。",
+        mindset: "「詞性分類」是文意選填的唯一王道！先分類再作答，可以把 10 選 1 瞬間降維成 2 選 1 或 3 選 1。",
+        skills: [
+          { title: "選項詞性預先標記", desc: "動筆前，先把 10 個選項標上 n. / v. / adj. / adv.，注意動詞要區分原形、過去式、V-ing 或 p.p.，名詞要看單複數。" },
+          { title: "空格前後結構定位", desc: "看到 the ___ of 必為名詞；be ___ to 可能是形容詞或過去分詞；助動詞/to 後面必接原形動詞；修飾動詞或整句用副詞。" },
+          { title: "先易後難與刪去法", desc: "不確定的空格先跳過！把最確定的 7–8 格填完並劃掉選項，剩下的 2–3 格自然水落石出。" }
+        ],
+        steps: [
+          "先不看文章，花 30 秒將 (A)–(J) 10 個選項依「詞性與型態」分類標記。",
+          "閱讀文章，遇到空格先看「空格前後 3 個字」，判斷該格需要什麼詞性。",
+          "只從「符合該詞性」的候選字中挑選語意最通順者，填完立即劃掉。",
+          "全部填完後，特別檢查最後才填入的格子，確認沒有張冠李戴。"
+        ],
+        example: {
+          type: "mcq",
+          stemPlain: "To reduce plastic waste, the city government decided to ______ a strict ban on single-use plastic bags starting next month.\n（假設已篩選出以下 4 個動詞/名詞候選選項，請選出最符合文法與語意者）",
+          stemHighlighted: "To reduce plastic waste, the city government <span class='clue-pos'>decided to ______</span> <span class='clue-context'>a strict ban</span> on single-use plastic bags starting next month.",
+          options: [
+            "(A) implementation (n.)",
+            "(B) enforce (v.)",
+            "(C) enforced (p.p.)",
+            "(D) dramatically (adv.)"
+          ],
+          correctIndex: 1,
+          walkthrough: [
+            "<strong>Step 1 判斷空格詞性：</strong>空格前面是 <span class='clue-pos'>decided to</span>（decide to + 原形動詞 V），因此空格「必須」填入原形動詞。",
+            "<strong>Step 2 詞性秒殺篩選：</strong>(A) 名詞、(C) 過去式/過去分詞、(D) 副詞，全部直接刪去！只剩 (B) enforce（實施、執行）。",
+            "<strong>Step 3 驗證語意與搭配：</strong>enforce a strict ban（實施嚴格禁令）為極常見的學測搭配詞，確認無誤！"
+          ]
+        }
+      },
+      {
+        id: "discourse",
+        shortName: "篇章結構",
+        title: "第四大題：篇章結構 (Discourse Structure)",
+        color: "bg-teal-600",
+        timeMin: 9,
+        timeText: "8–10 分鐘",
+        scoreInfo: "1 篇 4 格（5 選 4）・共 8 分（每題 2 分）",
+        focus: "測驗段落組織邏輯、指代關係、時間軸與主題一致性。108 課綱改為「5 選 4」，多了一個誘答選項，每題 2 分非常關鍵！",
+        mindset: "篇章結構就像拼圖，關鍵不在整句翻譯，而在「接縫處」——也就是空格的「前一句尾」與「後一句首」！",
+        skills: [
+          { title: "指代詞追蹤術 (Pronouns)", desc: "圈出選項中的代名詞（this, these, such, they, it, the former），它們一定指涉「前一句」剛提過的人事物。" },
+          { title: "同字重複與同義替換", desc: "相鄰的句子常會重複出現相同關鍵字，或用上位詞／同義詞呼應（如前句寫 solar panels，選項寫 this clean technology）。" },
+          { title: "時間軸與總分結構", desc: "注意歷史發展順序（In the 1990s → Today）以及「提出論點 → 舉例說明 (For instance)」的段落脈絡。" }
+        ],
+        steps: [
+          "先快速瀏覽 (A)–(E) 5 個選項，圈出每個選項開頭的「轉折詞、代名詞與核心名詞」。",
+          "讀文章時，在每個空格的「前一句」與「後一句」畫線，找出話題焦點。",
+          "比對選項與空格前後的「接縫線索」，先填最有把握的格子。",
+          "最後檢視沒被選到的那 1 個誘答選項，確認它為何與文章脫節（通常偏離主題或時空錯置）。"
+        ],
+        example: {
+          type: "mcq",
+          stemPlain: "Biomimicry is the practice of imitating nature to solve human design challenges. A famous example is Japan's Shinkansen bullet train, which originally created loud sonic booms when exiting tunnels. ______ Inspired by this bird's streamlined beak, engineers redesigned the train's nose, making it quieter and 15% more energy-efficient.",
+          stemHighlighted: "A famous example is Japan's Shinkansen bullet train, which originally created <span class='clue-context'>loud sonic booms</span> when exiting tunnels. ______ Inspired by <span class='clue-ref'>this bird's streamlined beak</span>, engineers redesigned the train's nose...",
+          options: [
+            "(A) However, ticket prices for the bullet train rose sharply in the following decade.",
+            "(B) To fix this noise problem, an engineer observed how kingfishers dive into water without making a splash.",
+            "(C) Many other animals, such as geckos and sharks, have also inspired medical inventions."
+          ],
+          correctIndex: 1,
+          walkthrough: [
+            "<strong>Step 1 鎖定空格後句的「指代詞」：</strong>空格後緊接著出現 <span class='clue-ref'>this bird's streamlined beak</span>（這種鳥流線型的鳥喙），代表空格中「必須」第一次提到某種鳥類！",
+            "<strong>Step 2 檢視空格前句的「問題」：</strong>前句提到新幹線出隧道會有 <span class='clue-context'>loud sonic booms</span>（巨大音爆）。",
+            "<strong>Step 3 接縫配對：</strong>選項 (B) 開頭的 To fix this noise problem 承接前句的音爆，且提到了 kingfishers（翠鳥），完美銜接後句的 this bird，故選 (B)！"
+          ]
+        }
+      },
+      {
+        id: "reading",
+        shortName: "閱讀測驗",
+        title: "第五大題：閱讀測驗 (Reading Comprehension)",
+        color: "bg-emerald-600",
+        timeMin: 22,
+        timeText: "20–25 分鐘",
+        scoreInfo: "3 篇共 12 題・共 24 分（每題 2 分）",
+        focus: "全卷配分最重！測驗主旨大意、細節定位、語意推論、作者態度與文章結構。文章題材多元（科普、歷史、社會議題）。",
+        mindset: "千萬不要逐字翻譯！善用「先看題目 → 帶關鍵字回文掃讀」的策略，並牢記：正確答案通常是原文的「同義換句話說 (Paraphrasing)」。",
+        skills: [
+          { title: "先題後文・關鍵字定位 (Scanning)", desc: "先看題幹（先不看選項以免被干擾），圈出專有名詞、數字、年代或核心詞，再回文章快速定位出處段落。" },
+          { title: "略讀抓主旨 (Skimming)", desc: "遇到主旨題 (Main Idea / Best Title)，重點讀「首段」與「各段第一句」，涵蓋最全面、不偏頗的才是正解。" },
+          { title: "誘答選項三大特徵", desc: "小心「過度推論 (always/never/only)」、「張冠李戴（拼湊不同段資訊）」與「與原文相反」的陷阱選項。" },
+          { title: "同義替換辨識 (Paraphrasing)", desc: "學測正解很少直接照抄原文單字，而是換成同義詞（例如原文說 declined sharply，選項寫 dropped dramatically）。" }
+        ],
+        steps: [
+          "花 15 秒瀏覽該篇 4 個題目的「題幹」，標記細節題關鍵字與主旨題。",
+          "依序閱讀文章，讀到與題幹關鍵字相符的段落時，立即停下來作答該題。",
+          "核對選項時，將每個選項回原文「找證據」，找不到證據的選項果斷刪除。",
+          "整篇讀完後，最後再回頭作答「主旨題」或「作者態度題」，準確率最高。"
+        ],
+        example: {
+          type: "mcq",
+          stemPlain: "While many assume that the Sahara has always been a barren desert, geological evidence reveals a surprising past. Roughly 10,000 years ago, shifts in the Earth's orbit brought heavy monsoon rains to North Africa, transforming the region into a lush landscape filled with lakes, grasslands, and thriving human settlements. However, around 5,000 years ago, another orbital shift caused the rains to retreat, gradually turning the green Sahara back into sand.\n\nQuestion: What can be inferred about the Sahara Desert from the passage?",
+          stemHighlighted: "Roughly 10,000 years ago, <span class='clue-context'>shifts in the Earth's orbit</span> brought heavy monsoon rains to North Africa, transforming the region into a <span class='clue-context'>lush landscape</span>... However, around 5,000 years ago, <span class='clue-transition'>another orbital shift</span> caused the rains to retreat, <span class='clue-pos'>gradually</span> turning the green Sahara back into sand.",
+          options: [
+            "(A) Human overpopulation was the primary cause of its desertification.",
+            "(B) Its climate transformation was closely linked to changes in Earth's orbit.",
+            "(C) It transformed from a lush grassland into a desert overnight.",
+            "(D) No human communities ever lived there before it became a desert."
+          ],
+          correctIndex: 1,
+          walkthrough: [
+            "<strong>Step 1 定位推論題證據：</strong>題目問關於撒哈拉沙漠可推論出什麼，需逐一檢視選項與原文的對應。",
+            "<strong>Step 2 抓出誘答陷阱：</strong>(A) 原文未提人類過度開發（無中生有）；(C) overnight 與原文 <span class='clue-pos'>gradually</span>（逐漸地）矛盾；(D) No human 與原文 thriving human settlements 相反。",
+            "<strong>Step 3 辨識同義替換：</strong>(B) 中的 changes in Earth's orbit 完美對應原文的 <span class='clue-context'>shifts in the Earth's orbit</span>，故為正解！"
+          ]
+        }
+      },
+      {
+        id: "hybrid",
+        shortName: "混合題",
+        title: "第六大題：混合題 (Hybrid Questions)",
+        color: "bg-amber-500",
+        timeMin: 11,
+        timeText: "10–12 分鐘",
+        scoreInfo: "1 篇約 4 題・共 10 分",
+        focus: "108 課綱特色題型！結合多文本／圖表、選擇題、是非題、配合題與「簡答／填空題」，測驗資訊統整與精準擷取能力。",
+        mindset: "混合題其實比閱讀測驗更直觀！得分關鍵在於「看清作答指示」（例如限填一字、須依原文抄寫、注意大小寫與單複數）。",
+        skills: [
+          { title: "嚴格遵守作答限制", desc: "先看中文說明！注意是否規定「只能填一個字 (one word)」、「從文章中找原字 (exact word)」或「須做詞性變化」。" },
+          { title: "圖表與表格對應法", desc: "混合題常出現表格摘要，先看表格的「欄位標題」與「同一列的其他已知資訊」，回原文對應位置精準抓字。" },
+          { title: "文法一致性檢查", desc: "填完簡答或填空後，務必重讀該句，檢查「動詞時態、名詞單複數、介系詞搭配與字首大小寫」。" }
+        ],
+        steps: [
+          "先看所有混合題的題目與「中文作答規定」，圈出字數限制與格式要求。",
+          "帶著題目中的表格標題或人名／專有名詞，回文章定位對應段落。",
+          "若為原字填空，直接從原文擷取關鍵字，並檢查是否需要調整詞性或單複數。",
+          "寫入答題卷前，再次確認題號對應正確、拼字無誤。"
+        ],
+        example: {
+          type: "mcq",
+          stemPlain: "【文章節錄】Microplastics are tiny plastic particles less than five millimeters in length. They enter our oceans primarily through two pathways: primary microplastics are intentionally manufactured at small sizes for cosmetics, while secondary microplastics result from the breakdown of larger plastic debris under sunlight and waves.\n\n【混合題填空】請根據上文，選出最適合填入下句空格的單字（限填一字，須符合原文語意與文法）：\nSecondary microplastics are formed when larger plastic waste ______ down due to sunlight and ocean waves.",
+          stemHighlighted: "secondary microplastics result from the <span class='clue-pos'>breakdown</span> of larger plastic debris under <span class='clue-context'>sunlight and waves</span>.\n\n題幹：Secondary microplastics are formed when <span class='clue-pos'>larger plastic waste</span> ______ <span class='clue-pos'>down</span> due to <span class='clue-context'>sunlight and ocean waves</span>.",
+          options: [
+            "(A) breakdown",
+            "(B) break",
+            "(C) breaks",
+            "(D) breaking"
+          ],
+          correctIndex: 2,
+          walkthrough: [
+            "<strong>Step 1 定位原文資訊：</strong>利用 <span class='clue-context'>sunlight and waves</span> 定位到原文最後一句，關鍵字為名詞 <span class='clue-pos'>breakdown</span>（分解）。",
+            "<strong>Step 2 判斷題幹文法與詞性：</strong>空格後面已經有 <span class='clue-pos'>down</span>，且主詞為不可數名詞 <span class='clue-pos'>larger plastic waste</span>（視為第三人稱單數），時態為現在簡單式（科學事實）。",
+            "<strong>Step 3 詞性轉換鎖定正解：</strong>將名詞 breakdown 轉為動詞片語 break down，並配合單數主詞加上 s，故選 (C) breaks！"
+          ]
+        }
+      },
+      {
+        id: "writing",
+        shortName: "翻譯與作文",
+        title: "非選擇題：中譯英 & 英文作文 (Translation & Essay)",
+        color: "bg-rose-600",
+        timeMin: 29,
+        timeText: "30–35 分鐘（含檢查）",
+        scoreInfo: "中譯英 2 題 8 分 + 英文作文 20 分・共 28 分",
+        focus: "決定 14 與 15 級分的最大分水嶺！中譯英考高頻單字與基本句型；作文考審題切題、組織架構、字彙豐富度與文法正確性。",
+        mindset: "「不求華麗艱澀，但求正確流暢、言之有物！」中譯英先找主詞動詞；作文務必寫滿 120 字以上（建議 160–220 字），善用主題句與具體細節。",
+        skills: [
+          { title: "中譯英：主幹拆解法", desc: "先找出中文句子的「主詞 (S) + 動詞 (V) + 受詞 (O)」，再把時間、地點、修飾語放回正確位置；不會的難字用「同義簡單字」替換，絕不留白！" },
+          { title: "作文：兩段式黃金架構", desc: "學測作文多為兩段式（如看圖寫作或雙議題討論）。每段第一句必寫清楚的「主題句 (Topic Sentence)」，接著用 2–3 句「具體細節 / 舉例」支撐，最後一句小結。" },
+          { title: "善用轉折詞與句型變化", desc: "適度使用 First of all, Moreover, On the other hand, As a result 提升連貫性；每段至少放 1–2 個亮點句型（如分詞構句、關係子句、Not only... but also...）。" },
+          { title: "考前 3 分鐘除錯檢查", desc: "寫完必查四大扣分地雷：① 動詞時態是否一致 ② 第三人稱單數 s ③ 名詞單複數與冠詞 (a/an/the) ④ 拼字錯誤。" }
+        ],
+        steps: [
+          "【中譯英 5–7 分鐘】劃分中文意群 → 決定時態 → 寫出主幹 → 補上修飾語與檢查拼字。",
+          "【作文審題與列大綱 3 分鐘】看清題目要求（兩段各要寫什麼），在題本空白處用關鍵字列點，避免寫到一半離題。",
+          "【作文撰寫 18–20 分鐘】套用「主題句 → 發展句（細節/感受）→ 結論句」結構，控制篇幅在 160–220 字之間。",
+          "【最後檢查 3 分鐘】從頭默讀一遍，修正文法小錯（時態、單複數、標點符號）。"
+        ],
+        example: {
+          type: "writing",
+          stemPlain: "【中譯英實戰示範】\n題目：隨著科技的快速發展，越來越多台灣高中生善用線上資源來提升他們的英文能力。\n\n（點擊下方按鈕查看「主幹拆解法」逐步翻譯示範與加分句型！）",
+          stemHighlighted: "【中譯英拆解】\n<span class='clue-transition'>隨著科技的快速發展</span>（介系詞片語 With...），<span class='clue-pos'>越來越多台灣高中生</span>（主詞 S）<span class='clue-context'>善用線上資源</span>（動詞片語 V+O）<span class='clue-ref'>來提升他們的英文能力</span>（表目的 to V）。",
+          options: [],
+          correctIndex: -1,
+          walkthrough: [
+            "<strong>Step 1 處理句首條件（隨著...）：</strong>用學測最愛考的介系詞片語 <span class='clue-transition'>With the rapid development of technology,</span>（切記不可寫成完整子句後又加逗號）。",
+            "<strong>Step 2 寫出核心主幹 (S + V + O)：</strong>主詞 <span class='clue-pos'>more and more Taiwanese high school students</span> + 動詞片語「善用」<span class='clue-context'>make good use of online resources</span>（也可用 take advantage of）。",
+            "<strong>Step 3 補上目的不定詞：</strong>「來提升英文能力」用 <span class='clue-ref'>to improve / enhance their English proficiency (或 ability)</span>。",
+            "<strong>✅ 完整滿分參考譯文：</strong><br/><span class='text-indigo-700 font-semibold'>With the rapid development of technology, more and more Taiwanese high school students make good use of online resources to enhance their English proficiency.</span>"
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. INITIALIZATION & UI HELPERS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTypePills();
+      setupFileUpload();
+      renderTimeAllocationBar();
+      renderGuideNavigation();
+      renderGuideContent(currentGuideId);
+    });
+
+    function switchModule(moduleName) {
+      const viewAi = document.getElementById("view-ai");
+      const viewGuide = document.getElementById("view-guide");
+      const tabAi = document.getElementById("tab-ai");
+      const tabGuide = document.getElementById("tab-guide");
+
+      if (moduleName === "ai") {
+        viewAi.classList.remove("hidden");
+        viewGuide.classList.add("hidden");
+        tabAi.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow";
+        tabGuide.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white";
+      } else {
+        viewAi.classList.add("hidden");
+        viewGuide.classList.remove("hidden");
+        tabGuide.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow";
+        tabAi.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = message;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    function showAiError(msg) {
+      const box = document.getElementById("ai-error");
+      document.getElementById("ai-error-msg").textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function hideAiError() {
+      document.getElementById("ai-error").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 4. MODULE 1: INPUT HANDLING (PILLS, UPLOAD, SAMPLES)
+    // =========================================================================
+    function renderTypePills() {
+      const container = document.getElementById("type-pills");
+      container.innerHTML = QUESTION_TYPES.map(type => {
+        const active = type === selectedQuestionType;
+        return `<button type="button" onclick="selectQuestionType('${type}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+          active
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+            : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600"
+        }">${type}</button>`;
+      }).join("");
+    }
+
+    function selectQuestionType(type) {
+      selectedQuestionType = type;
+      renderTypePills();
+    }
+
+    function setupFileUpload() {
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("file-input");
+
+      dropzone.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        fileInput.click();
+      });
+
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("border-indigo-500", "bg-indigo-50/50");
+      });
+
+      dropzone.addEventListener("dragleave", () => {
+        dropzone.classList.remove("border-indigo-500", "bg-indigo-50/50");
+      });
+
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("border-indigo-500", "bg-indigo-50/50");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFile(e.target.files[0]);
+        }
+      });
+    }
+
+    function handleFile(file) {
+      hideAiError();
+      const isImage = file.type.startsWith("image/");
+      const isText = file.name.endsWith(".txt") || file.name.endsWith(".md") || file.type === "text/plain";
+
+      if (isImage) {
+        if (file.size > 8 * 1024 * 1024) {
+          showAiError("圖片檔案過大，請上傳小於 8MB 的圖片。");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          uploadedImageMimeType = file.type || "image/jpeg";
+          uploadedImageBase64 = dataUrl.split(",")[1];
+          document.getElementById("image-preview").src = dataUrl;
+          document.getElementById("image-filename").textContent = `已載入圖片：${file.name}`;
+          document.getElementById("dropzone-placeholder").classList.add("hidden");
+          document.getElementById("image-preview-box").classList.remove("hidden");
+          showToast("圖片上傳成功！");
+        };
+        reader.readAsDataURL(file);
+      } else if (isText) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById("question-text").value = e.target.result;
+          showToast(`已讀取文字檔：${file.name}`);
+        };
+        reader.readAsText(file, "UTF-8");
+      } else {
+        showAiError("不支援的檔案格式，請上傳 JPG、PNG、WEBP 圖片或 .txt / .md 文字檔。");
+      }
+    }
+
+    function clearImage(event) {
+      if (event) event.stopPropagation();
+      uploadedImageBase64 = null;
+      uploadedImageMimeType = null;
+      document.getElementById("file-input").value = "";
+      document.getElementById("image-preview").src = "";
+      document.getElementById("image-preview-box").classList.add("hidden");
+      document.getElementById("dropzone-placeholder").classList.remove("hidden");
+    }
+
+    function clearAllInputs() {
+      clearImage();
+      document.getElementById("question-text").value = "";
+      selectQuestionType("自動偵測");
+      hideAiError();
+    }
+
+    function loadSample(key) {
+      const sample = SAMPLES[key];
+      if (!sample) return;
+      clearImage();
+      document.getElementById("question-text").value = sample.text;
+      selectQuestionType(sample.type);
+      hideAiError();
+      showToast(`已帶入「${sample.type}」模擬例題！`);
+    }
+
+    // =========================================================================
+    // 5. MODULE 1: GEMINI API CALL WITH EXPONENTIAL BACKOFF & STRUCTURED JSON
+    // =========================================================================
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, options);
+          if (response.ok) return response;
+          if (response.status === 429 || response.status >= 500) {
+            if (attempt < maxRetries) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+              continue;
+            }
+          }
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData?.error?.message || `API 請求失敗 (HTTP ${response.status})`);
+        } catch (err) {
+          if (attempt < maxRetries && err.name !== "AbortError") {
+            await new Promise(r => setTimeout(r, delay));
+            delay *= 2;
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    async function analyzeQuestion() {
+      hideAiError();
+      const textInput = document.getElementById("question-text").value.trim();
+
+      if (!textInput && !uploadedImageBase64) {
+        showAiError("請先上傳題目圖片、文字檔，或在輸入框貼上英文題目內容。");
+        return;
+      }
+
+      // Toggle UI to loading
+      const btn = document.getElementById("analyze-btn");
+      btn.disabled = true;
+      document.getElementById("ai-empty-state").classList.add("hidden");
+      document.getElementById("ai-result-state").classList.add("hidden");
+      document.getElementById("ai-loading-state").classList.remove("hidden");
+
+      const systemPrompt = `你是一位專精台灣 108 課綱高中學測英文（GSAT English）的頂尖名師。
+請針對使用者提供的英文考題（圖片或文字），以繁體中文進行深度、專業且親切的解題分析。
+使用者指定的題型提示為：「${selectedQuestionType}」（若為自動偵測，請自行判斷屬於學測七大題型中的哪一種）。
+請嚴格按照指定的 JSON Schema 格式回傳，確保內容準確、詳盡、適合台灣高中生閱讀。`;
+
+      const parts = [];
+      if (textInput) {
+        parts.push({ text: `以下是考題文字內容或補充說明：\n${textInput}` });
+      } else {
+        parts.push({ text: "請辨識這張圖片中的學測英文考題，並提供完整的解題詳解與解題分析。" });
+      }
+      if (uploadedImageBase64) {
+        parts.push({
+          inlineData: {
+            mimeType: uploadedImageMimeType,
+            data: uploadedImageBase64
+          }
+        });
+      }
+
+      const payload = {
+        contents: [{ role: "user", parts }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              questionType: { type: "STRING", description: "判定的學測大題名稱，例如：詞彙題、綜合測驗、閱讀測驗等" },
+              corePoints: {
+                type: "ARRAY",
+                items: { type: "STRING" },
+                description: "核心考點標籤，例如：轉折語氣推論、搭配詞、分詞構句"
+              },
+              difficulty: { type: "INTEGER", description: "難度星等，1 到 5 的整數" },
+              correctAnswer: { type: "STRING", description: "正確答案（若有多題請逐一列出，若為翻譯/作文請給出高分範文）" },
+              translation: { type: "STRING", description: "題幹或文章關鍵句的流暢繁體中文翻譯" },
+              optionsAnalysis: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    option: { type: "STRING", description: "選項標號與內容，如 (A) hesitant" },
+                    isCorrect: { type: "BOOLEAN" },
+                    explanation: { type: "STRING", description: "中文意思與為何對或為何錯的詳細剖析" }
+                  },
+                  required: ["option", "isCorrect", "explanation"]
+                },
+                description: "各選項詳細解析（若為非選題可列出評分要點或句型拆解）"
+              },
+              solvingSteps: {
+                type: "ARRAY",
+                items: { type: "STRING" },
+                description: "考場實戰破題步驟（Step 1, Step 2, Step 3...）"
+              },
+              keywords: {
+                type: "ARRAY",
+                items: { type: "STRING" },
+                description: "題幹中的關鍵線索字（Keywords / Signal Words）與簡短說明"
+              },
+              commonTraps: { type: "STRING", description: "本題常見的誘答陷阱與避雷提醒" },
+              vocabAndGrammar: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    term: { type: "STRING", description: "單字、片語或句型" },
+                    pos: { type: "STRING", description: "詞性或分類，如 adj. / 片語 / 句型" },
+                    meaning: { type: "STRING", description: "中文解釋" },
+                    note: { type: "STRING", description: "延伸搭配詞、同反義字或考點備註" }
+                  },
+                  required: ["term", "pos", "meaning", "note"]
+                },
+                description: "延伸重點與必背單字／片語（3～5個）"
+              }
+            },
+            required: [
+              "questionType", "corePoints", "difficulty", "correctAnswer",
+              "translation", "optionsAnalysis", "solvingSteps", "keywords",
+              "commonTraps", "vocabAndGrammar"
+            ]
+          }
+        }
+      };
+
+      try {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+        const response = await fetchWithBackoff(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJsonText) {
+          throw new Error("AI 未回傳有效內容，請確認題目清晰度後再試一次。");
+        }
+
+        const data = JSON.parse(rawJsonText);
+        renderAnalysisResult(data);
+        document.getElementById("ai-loading-state").classList.add("hidden");
+        document.getElementById("ai-result-state").classList.remove("hidden");
+      } catch (err) {
+        document.getElementById("ai-loading-state").classList.add("hidden");
+        document.getElementById("ai-empty-state").classList.remove("hidden");
+        showAiError(`分析失敗：${err.message || "網路連線異常，請稍後再試。"}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAnalysisResult(data) {
+      const stars = "★".repeat(Math.min(5, Math.max(1, data.difficulty || 3))) +
+                    "☆".repeat(5 - Math.min(5, Math.max(1, data.difficulty || 3)));
+
+      // Prepare plain text for copy button
+      lastAnalysisRawText = [
+        `【學測英文 AI 解題報告】`,
+        `1. 題型判定：${data.questionType}（難度 ${stars}）`,
+        `   核心考點：${(data.corePoints || []).join("、")}`,
+        `\n2. 正確答案：${data.correctAnswer}`,
+        `   中文翻譯：${data.translation}`,
+        `   選項剖析：\n${(data.optionsAnalysis || []).map(o => `   - ${o.option} [${o.isCorrect ? "正解" : "錯誤"}]: ${o.explanation}`).join("\n")}`,
+        `\n3. 破題步驟：\n${(data.solvingSteps || []).map((s, i) => `   Step ${i + 1}: ${s}`).join("\n")}`,
+        `   關鍵線索字：${(data.keywords || []).join("、")}`,
+        `   常見陷阱：${data.commonTraps}`,
+        `\n4. 延伸單字與重點：\n${(data.vocabAndGrammar || []).map(v => `   - ${v.term} (${v.pos}) ${v.meaning}｜${v.note}`).join("\n")}`
+      ].join("\n");
+
+      const container = document.getElementById("ai-result-content");
+      container.innerHTML = `
+        <!-- Block 1: 題型判定與核心考點 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">1</span>
+              題型判定與核心考點
+            </h3>
+            <span class="text-amber-500 text-sm tracking-wider font-semibold" title="難度星等">難度：${stars}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">${escapeHtml(data.questionType)}</span>
+            ${(data.corePoints || []).map(pt => `<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200"># ${escapeHtml(pt)}</span>`).join("")}
+          </div>
+        </div>
+
+        <!-- Block 2: 正確答案與逐題詳解 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">2</span>
+            正確答案與逐題詳解
+          </h3>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <div class="text-xs font-bold text-emerald-700 uppercase tracking-wide mb-1">正確答案 / 參考範文</div>
+            <div class="text-base font-bold text-emerald-950 whitespace-pre-line">${escapeHtml(data.correctAnswer)}</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <div class="text-xs font-bold text-slate-500 mb-1">中文語意翻譯</div>
+            <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(data.translation)}</p>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-500">各選項詳細剖析</div>
+            ${(data.optionsAnalysis || []).map(opt => `
+              <div class="p-3.5 rounded-xl border ${opt.isCorrect ? "bg-emerald-50/60 border-emerald-200" : "bg-white border-slate-200"} flex items-start gap-3">
+                <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded text-xs font-bold ${opt.isCorrect ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-600"}">
+                  ${opt.isCorrect ? "✓ 正解" : "✕ 誘答"}
+                </span>
+                <div class="text-sm">
+                  <div class="font-bold text-slate-900">${escapeHtml(opt.option)}</div>
+                  <p class="text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(opt.explanation)}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Block 3: 解題分析與破題步驟 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center">3</span>
+            解題分析與破題步驟
+          </h3>
+          <!-- Steps -->
+          <div class="space-y-3">
+            ${(data.solvingSteps || []).map((step, idx) => `
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
+                <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(step)}</p>
+              </div>
+            `).join("")}
+          </div>
+          <!-- Keywords -->
+          <div class="pt-2 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-500 mb-2">🔑 題幹關鍵線索字 (Keywords / Signal Words)</div>
+            <div class="flex flex-wrap gap-2">
+              ${(data.keywords || []).map(kw => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">${escapeHtml(kw)}</span>`).join("")}
+            </div>
+          </div>
+          <!-- Common Traps -->
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-sm text-rose-900">
+            <span class="font-bold text-rose-700">⚠️ 常見誘答陷阱：</span>
+            <span>${escapeHtml(data.commonTraps)}</span>
+          </div>
+        </div>
+
+        <!-- Block 4: 延伸重點與必背單字／片語 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold flex items-center justify-center">4</span>
+            延伸重點與必背單字／片語
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${(data.vocabAndGrammar || []).map(v => `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-bold text-indigo-700 text-sm">${escapeHtml(v.term)}</span>
+                  <span class="text-xs font-medium text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">${escapeHtml(v.pos)}</span>
+                </div>
+                <div class="text-sm font-medium text-slate-800 mt-1">${escapeHtml(v.meaning)}</div>
+                <div class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(v.note)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function copyAnalysisResult() {
+      if (!lastAnalysisRawText) return;
+      const textarea = document.createElement("textarea");
+      textarea.value = lastAnalysisRawText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("已複製完整 AI 解題報告！");
+      } catch (e) {
+        showToast("複製失敗，請手動選取文字複製。");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 6. MODULE 2: GSAT 7 QUESTION TYPES GUIDE & INTERACTIVE EXAMPLES
+    // =========================================================================
+    function renderTimeAllocationBar() {
+      const bar = document.getElementById("time-bar");
+      const legend = document.getElementById("time-legend");
+
+      bar.innerHTML = GUIDE_DATA.map(item => `
+        <button onclick="selectGuide('${item.id}')" style="width: ${item.timeMin}%" title="${item.shortName}：建議 ${item.timeText}" class="${item.color} hover:opacity-90 transition-opacity flex items-center justify-center truncate px-1 border-r border-white/20">
+          <span class="hidden sm:inline">${item.shortName}</span>
+          <span class="sm:hidden">${item.timeMin}m</span>
+        </button>
+      `).join("") + `
+        <div style="width: 1%" class="bg-slate-400" title="預留檢查與畫卡"></div>
+      `;
+
+      legend.innerHTML = GUIDE_DATA.map(item => `
+        <button onclick="selectGuide('${item.id}')" class="flex items-center gap-1.5 hover:text-indigo-600 transition-colors">
+          <span class="w-2.5 h-2.5 rounded-full ${item.color}"></span>
+          <span>${item.shortName} <strong>${item.timeText}</strong></span>
+        </button>
+      `).join("");
+    }
+
+    function renderGuideNavigation() {
+      const sidebar = document.getElementById("guide-sidebar");
+      const mobileTabs = document.getElementById("guide-mobile-tabs");
+
+      sidebar.innerHTML = GUIDE_DATA.map((item, idx) => {
+        const active = item.id === currentGuideId;
+        return `
+          <button onclick="selectGuide('${item.id}')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all flex items-center justify-between ${
+            active
+              ? "bg-indigo-50 text-indigo-700 font-bold border border-indigo-200/80 shadow-sm"
+              : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+          }">
+            <span class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-md text-xs flex items-center justify-center font-bold ${active ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-500"}">${idx + 1}</span>
+              ${item.shortName}
+            </span>
+            <span class="text-[11px] ${active ? "text-indigo-500" : "text-slate-400"}">${item.timeMin}分</span>
+          </button>
+        `;
+      }).join("");
+
+      mobileTabs.innerHTML = GUIDE_DATA.map((item, idx) => {
+        const active = item.id === currentGuideId;
+        return `
+          <button onclick="selectGuide('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border whitespace-nowrap ${
+            active
+              ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+              : "bg-white text-slate-600 border-slate-200"
+          }">
+            ${idx + 1}. ${item.shortName}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectGuide(id) {
+      currentGuideId = id;
+      renderGuideNavigation();
+      renderGuideContent(id);
+    }
+
+    function renderGuideContent(id) {
+      const item = GUIDE_DATA.find(g => g.id === id);
+      if (!item) return;
+
+      const container = document.getElementById("guide-content");
+      container.innerHTML = `
+        <!-- Block 1: 大題剖析與配分時間建議 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${item.title}</h2>
+            <span class="px-3 py-1 rounded-full text-xs font-bold text-white ${item.color}">${item.scoreInfo}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-semibold text-slate-500">建議作答時間</div>
+              <div class="text-base font-bold text-indigo-700 mt-0.5">⏱ ${item.timeText}</div>
+            </div>
+            <div class="sm:col-span-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-semibold text-slate-500">核心測驗重點</div>
+              <div class="text-sm font-medium text-slate-800 mt-0.5">${item.focus}</div>
+            </div>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 text-sm text-indigo-950 flex items-start gap-2.5">
+            <span class="text-lg leading-none">💡</span>
+            <div><strong>考場心法：</strong>${item.mindset}</div>
+          </div>
+        </div>
+
+        <!-- Block 2: 核心解題技巧說明 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 fade-in">
+          <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-indigo-600 rounded-full"></span>
+            核心解題技巧說明
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${item.skills.map((sk, i) => `
+              <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-indigo-300 transition-colors">
+                <div class="font-bold text-slate-900 text-sm flex items-center gap-2 mb-1.5">
+                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-bold">${i + 1}</span>
+                  ${sk.title}
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">${sk.desc}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Block 3: 標準化解題步驟 (Step-by-Step) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 fade-in">
+          <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-blue-600 rounded-full"></span>
+            標準化解題步驟（Step-by-Step）
+          </h3>
+          <div class="relative pl-4 border-l-2 border-indigo-100 space-y-4">
+            ${item.steps.map((st, i) => `
+              <div class="relative pl-5">
+                <span class="absolute -left-[25px] top-0.5 w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-sm">${i + 1}</span>
+                <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-0.5">Step ${i + 1}</div>
+                <p class="text-sm text-slate-700 leading-relaxed">${st}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Block 4: 互動式解題技巧範例 (Worked Example) -->
+        <div class="bg-white rounded-2xl shadow-sm border-2 border-indigo-100 p-5 sm:p-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span>
+              互動式解題技巧範例（實戰演練）
+            </h3>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+              <span class="clue-transition">轉折詞</span>
+              <span class="clue-pos">詞性/文法</span>
+              <span class="clue-context">語境線索</span>
+              <span class="clue-ref">指代詞</span>
+            </div>
+          </div>
+
+          <!-- Question Stem -->
+          <div id="example-stem" class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line font-medium">
+            ${escapeHtml(item.example.stemPlain)}
+          </div>
+
+          <!-- Interactive Options (if MCQ) -->
+          ${item.example.type === "mcq" ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4" id="example-options">
+              ${item.example.options.map((opt, idx) => `
+                <button type="button" onclick="handleExampleOptionClick(${idx})" id="ex-opt-${idx}" class="text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-sm font-medium text-slate-700 transition-all">
+                  ${escapeHtml(opt)}
+                </button>
+              `).join("")}
+            </div>
+            <div id="example-feedback" class="hidden mt-3 text-sm font-semibold px-4 py-2.5 rounded-xl"></div>
+          ` : ""}
+
+          <!-- Reveal Walkthrough Button -->
+          <div class="mt-5">
+            <button type="button" id="reveal-btn" onclick="revealExampleWalkthrough()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold transition-all shadow-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              查看技巧實戰示範（標示關鍵線索）
+            </button>
+          </div>
+
+          <!-- Walkthrough Box (Hidden until revealed) -->
+          <div id="example-walkthrough" class="hidden mt-5 pt-5 border-t border-slate-200 space-y-3 fade-in">
+            <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider">🎯 逐步套用技巧秒殺示範</div>
+            ${item.example.walkthrough.map(w => `
+              <div class="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-100 text-sm text-slate-700 leading-relaxed">
+                ${w}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleExampleOptionClick(selectedIdx) {
+      const item = GUIDE_DATA.find(g => g.id === currentGuideId);
+      if (!item || item.example.type !== "mcq") return;
+
+      const correctIdx = item.example.correctIndex;
+      const feedback = document.getElementById("example-feedback");
+
+      item.example.options.forEach((_, idx) => {
+        const btn = document.getElementById(`ex-opt-${idx}`);
+        btn.className = "text-left p-3.5 rounded-xl border text-sm font-medium transition-all ";
+        if (idx === selectedIdx) {
+          if (idx === correctIdx) {
+            btn.className += "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-200";
+          } else {
+            btn.className += "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+          }
+        } else {
+          btn.className += "border-slate-200 bg-white text-slate-600 hover:border-indigo-300";
+        }
+      });
+
+      feedback.classList.remove("hidden");
+      if (selectedIdx === correctIdx) {
+        feedback.className = "mt-3 text-sm font-semibold px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
+        feedback.textContent = "🎉 答對了！你成功抓住了題目關鍵，可以點下方按鈕查看完整的技巧拆解。";
+      } else {
+        feedback.className = "mt-3 text-sm font-semibold px-4 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
+        feedback.textContent = "💡 差一點點！別灰心，點選下方「查看技巧實戰示範」看看關鍵線索藏在哪裡。";
+      }
+    }
+
+    function revealExampleWalkthrough() {
+      const item = GUIDE_DATA.find(g => g.id === currentGuideId);
+      if (!item) return;
+
+      // Replace plain stem with color-coded highlighted stem
+      const stemEl = document.getElementById("example-stem");
+      stemEl.innerHTML = item.example.stemHighlighted;
+
+      // Highlight correct option if MCQ
+      if (item.example.type === "mcq") {
+        const correctBtn = document.getElementById(`ex-opt-${item.example.correctIndex}`);
+        if (correctBtn) {
+          correctBtn.className = "text-left p-3.5 rounded-xl border text-sm font-bold bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-200 transition-all";
+        }
+      }
+
+      // Show walkthrough
+      document.getElementById("example-walkthrough").classList.remove("hidden");
+      const btn = document.getElementById("reveal-btn");
+      btn.textContent = "✓ 已展開技巧實戰示範與線索標示";
+      btn.classList.remove("bg-slate-900", "hover:bg-indigo-600");
+      btn.classList.add("bg-emerald-600", "cursor-default");
+    }
+  </script>
+</body>
+</html>
